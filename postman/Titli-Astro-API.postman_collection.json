@@ -1,433 +1,1052 @@
 {
- "info": {
-  "name": "Titli Astro API",
-  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-  "description": "Vedic astrology and panchang API of the Titli Video SDK platform: the calls switched on in early access. Sample bodies use a synthetic birth (1 Jan 2000, 12:00 India time, Mumbai). Set key_id and key_secret to a project API key whose products include Astro. Each 200 is charged from your prepaid balance at the list price; see https://videosdk.titliapp.com/astro-api"
- },
- "auth": {
-  "type": "basic",
-  "basic": [
-   {
-    "key": "username",
-    "value": "{{key_id}}",
-    "type": "string"
-   },
-   {
-    "key": "password",
-    "value": "{{key_secret}}",
-    "type": "string"
-   }
+  "info": {
+    "name": "Titli Astro API",
+    "description": "Titli Astro API: the routes that are switched on. Server to server only: set keyId and keySecret (your project key from the console, with Astro in its product list) in the collection variables, or better in an environment, and never share an exported copy with them filled in. Only a 200 is charged; the example bodies are synthetic births (no real person). The sandbox key is not switched on yet; when it is, it answers only the sample requests listed in the reference, free. Reference: https://videosdk.titliapp.com/docs/astro",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "username",
+        "value": "{{keyId}}",
+        "type": "string"
+      },
+      {
+        "key": "password",
+        "value": "{{keySecret}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api-videosdk.titliapp.com"
+    },
+    {
+      "key": "keyId",
+      "value": ""
+    },
+    {
+      "key": "keySecret",
+      "value": ""
+    },
+    {
+      "key": "names",
+      "value": "both"
+    }
+  ],
+  "item": [
+    {
+      "name": "kundli",
+      "item": [
+        {
+          "name": "Birth chart (chart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/chart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "chart"
+              ]
+            },
+            "description": "POST /v1/astro/chart. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Divisional charts (chart/vargas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"vargas\": [\n    \"D9\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/chart/vargas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "chart",
+                "vargas"
+              ]
+            },
+            "description": "POST /v1/astro/chart/vargas. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Ashtakavarga (chart/ashtakavarga)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/chart/ashtakavarga",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "chart",
+                "ashtakavarga"
+              ]
+            },
+            "description": "POST /v1/astro/chart/ashtakavarga. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Birth-time sensitivity (chart/sensitivity)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/chart/sensitivity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "chart",
+                "sensitivity"
+              ]
+            },
+            "description": "POST /v1/astro/chart/sensitivity. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Bhava chalit (Sripati) (chart/chalit)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/chart/chalit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "chart",
+                "chalit"
+              ]
+            },
+            "description": "POST /v1/astro/chart/chalit. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Graha drishti (chart/aspects)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/chart/aspects",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "chart",
+                "aspects"
+              ]
+            },
+            "description": "POST /v1/astro/chart/aspects. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Transits at an instant (chart/transits)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"at\": \"2027-01-01T00:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/chart/transits",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "chart",
+                "transits"
+              ]
+            },
+            "description": "POST /v1/astro/chart/transits. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dasha",
+      "item": [
+        {
+          "name": "Vimshottari dasha (dasha/vimshottari)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"as_of\": \"2027-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/dasha/vimshottari",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "dasha",
+                "vimshottari"
+              ]
+            },
+            "description": "POST /v1/astro/dasha/vimshottari. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Dasha sub-periods (dasha/vimshottari/children)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"path\": [\n    \"Su\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/dasha/vimshottari/children",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "dasha",
+                "vimshottari",
+                "children"
+              ]
+            },
+            "description": "POST /v1/astro/dasha/vimshottari/children. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "doshas",
+      "item": [
+        {
+          "name": "Manglik (doshas/manglik)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/doshas/manglik",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "doshas",
+                "manglik"
+              ]
+            },
+            "description": "POST /v1/astro/doshas/manglik. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Sade sati and dhaiya (doshas/sadesati)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/doshas/sadesati",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "doshas",
+                "sadesati"
+              ]
+            },
+            "description": "POST /v1/astro/doshas/sadesati. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Kaal sarpa (doshas/kaalsarpa)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/doshas/kaalsarpa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "doshas",
+                "kaalsarpa"
+              ]
+            },
+            "description": "POST /v1/astro/doshas/kaalsarpa. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "yogas",
+      "item": [
+        {
+          "name": "Natal yogas (yogas)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/yogas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "yogas"
+              ]
+            },
+            "description": "POST /v1/astro/yogas. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "panchang",
+      "item": [
+        {
+          "name": "Month panchang (panchang/month)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2027,\n  \"month\": 1,\n  \"place\": {\n    \"lat\": 19.0728,\n    \"lon\": 72.8826,\n    \"zone\": \"Asia/Kolkata\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/panchang/month",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "panchang",
+                "month"
+              ]
+            },
+            "description": "POST /v1/astro/panchang/month. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Day panchang (panchang/day)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2027-01-01\",\n  \"place\": {\n    \"lat\": 19.0728,\n    \"lon\": 72.8826,\n    \"zone\": \"Asia/Kolkata\"\n  },\n  \"elements\": [\n    \"limbs\",\n    \"sun_moon_rise_set\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/panchang/day",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "panchang",
+                "day"
+              ]
+            },
+            "description": "POST /v1/astro/panchang/day. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Ekadashi dates (panchang/vrats)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"from\": \"2027-01-01\",\n  \"to\": \"2027-01-31\",\n  \"place\": {\n    \"lat\": 19.0728,\n    \"lon\": 72.8826,\n    \"zone\": \"Asia/Kolkata\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/panchang/vrats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "panchang",
+                "vrats"
+              ]
+            },
+            "description": "POST /v1/astro/panchang/vrats. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Julian day and ayanamsa (panchang/epochs)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"at\": \"2027-01-01T00:00:00Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/panchang/epochs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "panchang",
+                "epochs"
+              ]
+            },
+            "description": "POST /v1/astro/panchang/epochs. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "matching",
+      "item": [
+        {
+          "name": "Ashtakoot match (match/ashtakoot)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"a\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"b\": {\n    \"date\": \"1998-06-15\",\n    \"time\": \"06:30\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 28.6519,\n      \"lon\": 77.2315,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"roles\": \"none\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/match/ashtakoot",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "match",
+                "ashtakoot"
+              ]
+            },
+            "description": "POST /v1/astro/match/ashtakoot. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Manglik match (match/manglik)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"a\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"b\": {\n    \"date\": \"1998-06-15\",\n    \"time\": \"06:30\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 28.6519,\n      \"lon\": 77.2315,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"roles\": \"none\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/match/manglik",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "match",
+                "manglik"
+              ]
+            },
+            "description": "POST /v1/astro/match/manglik. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "geo",
+      "item": [
+        {
+          "name": "Place search (geo/search)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"Mumbai\",\n  \"country\": \"IN\",\n  \"limit\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/geo/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "geo",
+                "search"
+              ]
+            },
+            "description": "POST /v1/astro/geo/search. https://videosdk.titliapp.com/docs/astro"
+          }
+        },
+        {
+          "name": "Nearest listed place (geo/nearest)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 19.0728,\n  \"lon\": 72.8826,\n  \"country\": \"IN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/geo/nearest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "geo",
+                "nearest"
+              ]
+            },
+            "description": "POST /v1/astro/geo/nearest. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "time",
+      "item": [
+        {
+          "name": "Birth time resolve (time/resolve)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/time/resolve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "time",
+                "resolve"
+              ]
+            },
+            "description": "POST /v1/astro/time/resolve. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    },
+    {
+      "name": "consult",
+      "item": [
+        {
+          "name": "Birth-time window scan (birth-time/window-scan)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Astro-Names",
+                "value": "{{names}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"window\": {\n    \"from_offset_s\": -600,\n    \"to_offset_s\": 600,\n    \"step_s\": 60\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/astro/birth-time/window-scan",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "astro",
+                "birth-time",
+                "window-scan"
+              ]
+            },
+            "description": "POST /v1/astro/birth-time/window-scan. https://videosdk.titliapp.com/docs/astro"
+          }
+        }
+      ]
+    }
   ]
- },
- "variable": [
-  {
-   "key": "baseUrl",
-   "value": "https://api-videosdk.titliapp.com"
-  },
-  {
-   "key": "key_id",
-   "value": ""
-  },
-  {
-   "key": "key_secret",
-   "value": ""
-  }
- ],
- "item": [
-  {
-   "name": "Birth chart (kundli)",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/chart",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "chart"
-     ]
-    },
-    "description": "Birth chart. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Divisional charts (vargas)",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"vargas\": [\n    \"D9\"\n  ]\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/chart/vargas",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "chart",
-      "vargas"
-     ]
-    },
-    "description": "Divisional charts. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Ashtakavarga",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/chart/ashtakavarga",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "chart",
-      "ashtakavarga"
-     ]
-    },
-    "description": "Ashtakavarga. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Birth-time sensitivity",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/chart/sensitivity",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "chart",
-      "sensitivity"
-     ]
-    },
-    "description": "Birth-time sensitivity. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Vimshottari dasha",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"as_of\": \"2027-01-01\"\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/dasha/vimshottari",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "dasha",
-      "vimshottari"
-     ]
-    },
-    "description": "Vimshottari dasha. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Dasha sub-periods",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"path\": [\n    \"Su\"\n  ]\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/dasha/vimshottari/children",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "dasha",
-      "vimshottari",
-      "children"
-     ]
-    },
-    "description": "Dasha sub-periods. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Manglik",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/doshas/manglik",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "doshas",
-      "manglik"
-     ]
-    },
-    "description": "Manglik. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Natal yogas",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/yogas",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "yogas"
-     ]
-    },
-    "description": "Natal yogas. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  },
-  {
-   "name": "Month panchang (listed places)",
-   "request": {
-    "method": "POST",
-    "header": [
-     {
-      "key": "Content-Type",
-      "value": "application/json"
-     },
-     {
-      "key": "X-Astro-Names",
-      "value": "both",
-      "description": "en, hi, both or none"
-     },
-     {
-      "key": "Idempotency-Key",
-      "value": "{{$guid}}",
-      "description": "A retry with the same key and body within the replay window is not charged again."
-     }
-    ],
-    "body": {
-     "mode": "raw",
-     "raw": "{\n  \"year\": 2027,\n  \"month\": 1,\n  \"place\": {\n    \"lat\": 19.0728,\n    \"lon\": 72.8826,\n    \"zone\": \"Asia/Kolkata\"\n  }\n}",
-     "options": {
-      "raw": {
-       "language": "json"
-      }
-     }
-    },
-    "url": {
-     "raw": "{{baseUrl}}/v1/astro/panchang/month",
-     "host": [
-      "{{baseUrl}}"
-     ],
-     "path": [
-      "v1",
-      "astro",
-      "panchang",
-      "month"
-     ]
-    },
-    "description": "Month panchang. Reference: https://videosdk.titliapp.com/docs/astro"
-   }
-  }
- ]
 }
