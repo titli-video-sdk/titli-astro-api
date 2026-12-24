@@ -1,0 +1,433 @@
+{
+ "info": {
+  "name": "Titli Astro API",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Vedic astrology and panchang API of the Titli Video SDK platform: the calls switched on in early access. Sample bodies use a synthetic birth (1 Jan 2000, 12:00 India time, Mumbai). Set key_id and key_secret to a project API key whose products include Astro. Each 200 is charged from your prepaid balance at the list price; see https://videosdk.titliapp.com/astro-api"
+ },
+ "auth": {
+  "type": "basic",
+  "basic": [
+   {
+    "key": "username",
+    "value": "{{key_id}}",
+    "type": "string"
+   },
+   {
+    "key": "password",
+    "value": "{{key_secret}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "https://api-videosdk.titliapp.com"
+  },
+  {
+   "key": "key_id",
+   "value": ""
+  },
+  {
+   "key": "key_secret",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "Birth chart (kundli)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/chart",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "chart"
+     ]
+    },
+    "description": "Birth chart. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Divisional charts (vargas)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"vargas\": [\n    \"D9\"\n  ]\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/chart/vargas",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "chart",
+      "vargas"
+     ]
+    },
+    "description": "Divisional charts. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Ashtakavarga",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/chart/ashtakavarga",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "chart",
+      "ashtakavarga"
+     ]
+    },
+    "description": "Ashtakavarga. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Birth-time sensitivity",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/chart/sensitivity",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "chart",
+      "sensitivity"
+     ]
+    },
+    "description": "Birth-time sensitivity. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Vimshottari dasha",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"as_of\": \"2027-01-01\"\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/dasha/vimshottari",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "dasha",
+      "vimshottari"
+     ]
+    },
+    "description": "Vimshottari dasha. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Dasha sub-periods",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  },\n  \"path\": [\n    \"Su\"\n  ]\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/dasha/vimshottari/children",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "dasha",
+      "vimshottari",
+      "children"
+     ]
+    },
+    "description": "Dasha sub-periods. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Manglik",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/doshas/manglik",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "doshas",
+      "manglik"
+     ]
+    },
+    "description": "Manglik. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Natal yogas",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/yogas",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "yogas"
+     ]
+    },
+    "description": "Natal yogas. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  },
+  {
+   "name": "Month panchang (listed places)",
+   "request": {
+    "method": "POST",
+    "header": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     },
+     {
+      "key": "X-Astro-Names",
+      "value": "both",
+      "description": "en, hi, both or none"
+     },
+     {
+      "key": "Idempotency-Key",
+      "value": "{{$guid}}",
+      "description": "A retry with the same key and body within the replay window is not charged again."
+     }
+    ],
+    "body": {
+     "mode": "raw",
+     "raw": "{\n  \"year\": 2027,\n  \"month\": 1,\n  \"place\": {\n    \"lat\": 19.0728,\n    \"lon\": 72.8826,\n    \"zone\": \"Asia/Kolkata\"\n  }\n}",
+     "options": {
+      "raw": {
+       "language": "json"
+      }
+     }
+    },
+    "url": {
+     "raw": "{{baseUrl}}/v1/astro/panchang/month",
+     "host": [
+      "{{baseUrl}}"
+     ],
+     "path": [
+      "v1",
+      "astro",
+      "panchang",
+      "month"
+     ]
+    },
+    "description": "Month panchang. Reference: https://videosdk.titliapp.com/docs/astro"
+   }
+  }
+ ]
+}
