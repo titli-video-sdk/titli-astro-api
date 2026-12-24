@@ -3,7 +3,7 @@
  "info": {
   "title": "Titli Astro API",
   "version": "v1",
-  "description": "The Titli Astro API: request and response schemas of the offered routes. Every route is POST with a JSON body. A listed route that is switched off answers 503 astro_not_available, unbilled. Which routes are switched on, prices, limits and the full error catalogue: https://videosdk.titliapp.com/docs/astro. Temporarily unavailable and left out of this file until it is back: /v1/astro/doshas/kaalsarpa (it answers 503 astro_not_available, unbilled; coming back soon).",
+  "description": "The Titli Astro API: request and response schemas of the offered routes. Every route is POST with a JSON body. A listed route that is switched off answers 503 astro_not_available, unbilled. Which routes are switched on, prices, limits and the full error catalogue: https://videosdk.titliapp.com/docs/astro.",
   "contact": {
    "name": "Titli Video SDK support",
    "url": "https://videosdk.titliapp.com/docs/astro"
@@ -12,10 +12,7 @@
   "license": {
    "name": "Proprietary: Titli Astro API terms",
    "url": "https://videosdk.titliapp.com/legal/astro-api-terms"
-  },
-  "x-temporarily-unavailable": [
-   "/v1/astro/doshas/kaalsarpa"
-  ]
+  }
  },
  "paths": {
   "/v1/astro/geo/search": {
@@ -37,7 +34,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -261,7 +265,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -281,7 +292,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "description": "Map pin: nearest listed place within 50 km in the country the user confirmed.",
+        "description": "Map pin: the place in Titli's place data nearest to the pin, within 50 km in the country the user confirmed.",
         "type": "object",
         "required": [
          "lat",
@@ -473,7 +484,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -589,7 +607,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -738,7 +757,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -854,7 +880,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -1049,7 +1076,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -1166,7 +1200,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -1367,7 +1402,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -1483,7 +1525,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -1646,7 +1689,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -1762,7 +1812,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -1974,7 +2025,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -2090,7 +2148,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -2257,7 +2316,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -2374,7 +2440,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -2415,6 +2482,10 @@
          "at": {
           "type": "string",
           "format": "date-time"
+         },
+         "include_saturn_from_moon": {
+          "type": "boolean",
+          "default": false
          }
         },
         "additionalProperties": false
@@ -2568,7 +2639,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -2684,7 +2762,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -2847,7 +2926,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -2963,7 +3049,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -3131,7 +3218,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -3248,7 +3342,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -3455,7 +3550,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -3571,7 +3673,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -3734,7 +3837,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -3850,7 +3960,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -4013,7 +4124,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -4129,7 +4247,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -4304,7 +4423,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -4451,7 +4577,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -4581,7 +4708,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -4757,7 +4885,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -4904,7 +5039,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -5034,7 +5170,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -5227,7 +5364,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -5303,11 +5447,21 @@
            "type": "string",
            "enum": [
             "limbs",
-            "sun_moon_rise_set"
+            "sun_moon_rise_set",
+            "rahu_kaal",
+            "choghadiya",
+            "hora",
+            "brahma_muhurta",
+            "dur_muhurta",
+            "varjyam",
+            "amrit_kaal",
+            "yamaganda",
+            "gulika",
+            "abhijit"
            ]
           },
           "minItems": 1,
-          "maxItems": 2
+          "maxItems": 12
          }
         }
        },
@@ -5443,7 +5597,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -5662,7 +5823,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -5891,7 +6059,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -6050,7 +6225,14 @@
         "en",
         "hi",
         "both",
-        "none"
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
        ],
        "default": "both"
       }
@@ -6167,7 +6349,8 @@
            },
            "time_standard_choice": {
             "type": "string",
-            "maxLength": 32
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
            },
            "fold": {
             "type": "integer",
@@ -6282,6 +6465,3721 @@
           },
           "data": {
            "$ref": "#/components/schemas/BirthTimeWindowScanData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/match/porutham": {
+   "post": {
+    "operationId": "matchPorutham",
+    "summary": "Porutham match (South Indian)",
+    "tags": [
+     "matching"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "a",
+         "b",
+         "roles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "a": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "b": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "roles": {
+          "type": "string",
+          "enum": [
+           "a_bride_b_groom",
+           "a_groom_b_bride",
+           "none"
+          ]
+         },
+         "include": {
+          "type": "array",
+          "maxItems": 1,
+          "items": {
+           "type": "string",
+           "enum": [
+            "papasamyam"
+           ]
+          },
+          "description": "[\"papasamyam\"] needs birth data on both sides."
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "hi"
+          ],
+          "default": "en"
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "a": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "b": {
+           "date": "1998-06-15",
+           "time": "06:30",
+           "time_known": "exact",
+           "place": {
+            "lat": 28.6519,
+            "lon": 77.2315,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "roles": "a_bride_b_groom"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/PoruthamData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/match/papasamyam": {
+   "post": {
+    "operationId": "matchPapasamyam",
+    "summary": "Papasamyam",
+    "tags": [
+     "matching"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "a",
+         "b",
+         "roles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "a": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "b": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "roles": {
+          "type": "string",
+          "enum": [
+           "a_bride_b_groom",
+           "a_groom_b_bride",
+           "none"
+          ]
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "hi"
+          ],
+          "default": "en"
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "a": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "b": {
+           "date": "1998-06-15",
+           "time": "06:30",
+           "time_known": "exact",
+           "place": {
+            "lat": 28.6519,
+            "lon": 77.2315,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "roles": "a_bride_b_groom"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/PapasamyamData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/match/batch": {
+   "post": {
+    "operationId": "matchBatch",
+    "summary": "Batch match (one seeker, many candidates)",
+    "tags": [
+     "matching"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "seeker",
+         "candidates"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "seeker": {
+          "type": "object",
+          "required": [
+           "role",
+           "side"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "role": {
+            "type": "string",
+            "enum": [
+             "bride",
+             "groom"
+            ]
+           },
+           "side": {
+            "type": "object",
+            "required": [
+             "date",
+             "time_known",
+             "place"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "date": {
+              "type": "string",
+              "format": "date",
+              "description": "Local civil date, 1800-01-01 to 2100-12-31."
+             },
+             "time": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+              "description": "Null iff time_known = unknown."
+             },
+             "time_known": {
+              "type": "string",
+              "enum": [
+               "exact",
+               "approx",
+               "unknown"
+              ]
+             },
+             "uncertainty": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+               "kind": {
+                "type": "string",
+                "enum": [
+                 "pm5",
+                 "pm15",
+                 "window"
+                ]
+               },
+               "window_start": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+               },
+               "window_end": {
+                "type": "string",
+                "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+               },
+               "source": {
+                "type": "string",
+                "enum": [
+                 "certificate",
+                 "hospital",
+                 "family",
+                 "estimate"
+                ]
+               }
+              }
+             },
+             "place": {
+              "type": "object",
+              "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+              "required": [
+               "lat",
+               "lon",
+               "zone"
+              ],
+              "additionalProperties": false,
+              "properties": {
+               "lat": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+               },
+               "lon": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+               },
+               "zone": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+               },
+               "geonames_id": {
+                "type": [
+                 "integer",
+                 "null"
+                ]
+               },
+               "distance_km": {
+                "type": [
+                 "number",
+                 "null"
+                ],
+                "minimum": 0
+               },
+               "approximate": {
+                "type": "boolean",
+                "default": false
+               },
+               "country_code": {
+                "type": "string",
+                "pattern": "^[A-Z]{2}$"
+               },
+               "admin1_code": {
+                "type": "string",
+                "maxLength": 20
+               },
+               "city_key": {
+                "type": "string",
+                "maxLength": 40
+               }
+              }
+             },
+             "time_standard_choice": {
+              "type": "string",
+              "maxLength": 32,
+              "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+             },
+             "fold": {
+              "type": "integer",
+              "enum": [
+               0,
+               1
+              ]
+             }
+            }
+           }
+          }
+         },
+         "candidates": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "description": "Up to 100 per engine call; 101-500 is the platform's async job, which calls the engine in chunks.",
+          "items": {
+           "type": "object",
+           "required": [
+            "id",
+            "side"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "type": "string",
+             "minLength": 1,
+             "maxLength": 64
+            },
+            "side": {
+             "type": "object",
+             "required": [
+              "date",
+              "time_known",
+              "place"
+             ],
+             "additionalProperties": false,
+             "properties": {
+              "date": {
+               "type": "string",
+               "format": "date",
+               "description": "Local civil date, 1800-01-01 to 2100-12-31."
+              },
+              "time": {
+               "type": [
+                "string",
+                "null"
+               ],
+               "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+               "description": "Null iff time_known = unknown."
+              },
+              "time_known": {
+               "type": "string",
+               "enum": [
+                "exact",
+                "approx",
+                "unknown"
+               ]
+              },
+              "uncertainty": {
+               "type": "object",
+               "additionalProperties": false,
+               "properties": {
+                "kind": {
+                 "type": "string",
+                 "enum": [
+                  "pm5",
+                  "pm15",
+                  "window"
+                 ]
+                },
+                "window_start": {
+                 "type": "string",
+                 "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                },
+                "window_end": {
+                 "type": "string",
+                 "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                },
+                "source": {
+                 "type": "string",
+                 "enum": [
+                  "certificate",
+                  "hospital",
+                  "family",
+                  "estimate"
+                 ]
+                }
+               }
+              },
+              "place": {
+               "type": "object",
+               "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+               "required": [
+                "lat",
+                "lon",
+                "zone"
+               ],
+               "additionalProperties": false,
+               "properties": {
+                "lat": {
+                 "type": "number",
+                 "minimum": -90,
+                 "maximum": 90
+                },
+                "lon": {
+                 "type": "number",
+                 "minimum": -180,
+                 "maximum": 180
+                },
+                "zone": {
+                 "type": "string",
+                 "maxLength": 64,
+                 "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+                },
+                "geonames_id": {
+                 "type": [
+                  "integer",
+                  "null"
+                 ]
+                },
+                "distance_km": {
+                 "type": [
+                  "number",
+                  "null"
+                 ],
+                 "minimum": 0
+                },
+                "approximate": {
+                 "type": "boolean",
+                 "default": false
+                },
+                "country_code": {
+                 "type": "string",
+                 "pattern": "^[A-Z]{2}$"
+                },
+                "admin1_code": {
+                 "type": "string",
+                 "maxLength": 20
+                },
+                "city_key": {
+                 "type": "string",
+                 "maxLength": 40
+                }
+               }
+              },
+              "time_standard_choice": {
+               "type": "string",
+               "maxLength": 32,
+               "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+              },
+              "fold": {
+               "type": "integer",
+               "enum": [
+                0,
+                1
+               ]
+              }
+             }
+            }
+           }
+          }
+         },
+         "include": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+           "type": "string",
+           "enum": [
+            "porutham",
+            "papasamyam",
+            "ashtakoot"
+           ]
+          },
+          "default": [
+           "porutham"
+          ]
+         },
+         "rank_by": {
+          "type": "string",
+          "enum": [
+           "porutham_total",
+           "porutham_available_total",
+           "ashtakoot_total"
+          ],
+          "default": "porutham_total"
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "hi"
+          ],
+          "default": "en"
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "seeker": {
+           "role": "bride",
+           "side": {
+            "date": "2000-01-01",
+            "time": "12:00",
+            "time_known": "exact",
+            "place": {
+             "lat": 19.0728,
+             "lon": 72.8826,
+             "zone": "Asia/Kolkata"
+            }
+           }
+          },
+          "candidates": [
+           {
+            "id": "c1",
+            "side": {
+             "date": "1998-06-15",
+             "time": "06:30",
+             "time_known": "exact",
+             "place": {
+              "lat": 28.6519,
+              "lon": 77.2315,
+              "zone": "Asia/Kolkata"
+             }
+            }
+           }
+          ],
+          "include": [
+           "porutham"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/MatchBatchData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/match/doshas": {
+   "post": {
+    "operationId": "matchDoshas",
+    "summary": "Pair doshas",
+    "tags": [
+     "doshas"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "a",
+         "b",
+         "roles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "a": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "b": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "roles": {
+          "type": "string",
+          "enum": [
+           "a_bride_b_groom",
+           "a_groom_b_bride",
+           "none"
+          ]
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "a": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "b": {
+           "date": "1998-06-15",
+           "time": "06:30",
+           "time_known": "exact",
+           "place": {
+            "lat": 28.6519,
+            "lon": 77.2315,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "roles": "none"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/MatchDoshasData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/doshas/pitra": {
+   "post": {
+    "operationId": "doshasPitra",
+    "summary": "Pitra dosha",
+    "tags": [
+     "doshas"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "Base of every natal request. Open on purpose so operations can extend it with allOf; every use site closes it with unevaluatedProperties false, so a misspelt option is a 400, never ignored.",
+        "type": "object",
+        "required": [
+         "birth"
+        ],
+        "properties": {
+         "birth": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "both",
+           "recommended"
+          ],
+          "default": "ask"
+         },
+         "display_zone": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+         },
+         "rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+           "type": "string",
+           "enum": [
+            "pd_sun_rahu_conj",
+            "pd_9th_lord_dusthana"
+           ],
+           "description": "RJ-DOSHAS-TK-2 ruling 5: the two rules served in v1 (default pd_sun_rahu_conj)."
+          }
+         }
+        },
+        "additionalProperties": false
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/PitraData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/kp/chart": {
+   "post": {
+    "operationId": "kpChart",
+    "summary": "KP chart",
+    "tags": [
+     "kp"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "moment"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "moment": {
+          "type": "object",
+          "description": "Local wall-clock time (no offset) and an IANA zone of the pinned tzdb; a clock fold is 409 AMBIGUOUS_LOCAL_TIME, a skipped time 422 NONEXISTENT_LOCAL_TIME. Moments 1900-2100. abs(lat) > 66 is 422 HOUSES_UNDEFINED_AT_LATITUDE on every KP route; 66.0 is served.",
+          "required": [
+           "datetime",
+           "tz",
+           "lat",
+           "lon"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "datetime": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "YYYY-MM-DDTHH:MM[:SS], local."
+           },
+           "tz": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+           },
+           "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+           },
+           "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "description": "Unknown keys and values are 400 INVALID_SETTING. kp_new and kp_vp291 are not offered in v1.",
+          "additionalProperties": false,
+          "properties": {
+           "ayanamsa": {
+            "type": "string",
+            "enum": [
+             "kp_original",
+             "lahiri",
+             "custom_deg"
+            ],
+            "default": "kp_original"
+           },
+           "custom_ayanamsa_deg": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 20,
+            "maximum": 26,
+            "description": "Only with custom_deg; a fixed offset applied as given, no nutation added."
+           },
+           "node": {
+            "type": "string",
+            "enum": [
+             "mean",
+             "true"
+            ],
+            "default": "mean"
+           },
+           "ruling_planets": {
+            "type": "string",
+            "enum": [
+             "seven",
+             "classic_five"
+            ],
+            "default": "seven"
+           },
+           "intercepted_owner": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_agency_propagates": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_aspect_agency": {
+            "type": "boolean",
+            "default": true
+           }
+          }
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "hi"
+          ],
+          "default": "en",
+          "description": "Echoed; names are stable English ids, localised by the caller's names layer."
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "moment": {
+           "datetime": "2000-01-01T12:00",
+           "tz": "Asia/Kolkata",
+           "lat": 19.0728,
+           "lon": 72.8826
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/KpMeta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/KpChartData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/kp/significators": {
+   "post": {
+    "operationId": "kpSignificators",
+    "summary": "KP significators",
+    "tags": [
+     "kp"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "moment"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "moment": {
+          "type": "object",
+          "description": "Local wall-clock time (no offset) and an IANA zone of the pinned tzdb; a clock fold is 409 AMBIGUOUS_LOCAL_TIME, a skipped time 422 NONEXISTENT_LOCAL_TIME. Moments 1900-2100. abs(lat) > 66 is 422 HOUSES_UNDEFINED_AT_LATITUDE on every KP route; 66.0 is served.",
+          "required": [
+           "datetime",
+           "tz",
+           "lat",
+           "lon"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "datetime": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "YYYY-MM-DDTHH:MM[:SS], local."
+           },
+           "tz": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+           },
+           "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+           },
+           "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "description": "Unknown keys and values are 400 INVALID_SETTING. kp_new and kp_vp291 are not offered in v1.",
+          "additionalProperties": false,
+          "properties": {
+           "ayanamsa": {
+            "type": "string",
+            "enum": [
+             "kp_original",
+             "lahiri",
+             "custom_deg"
+            ],
+            "default": "kp_original"
+           },
+           "custom_ayanamsa_deg": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 20,
+            "maximum": 26,
+            "description": "Only with custom_deg; a fixed offset applied as given, no nutation added."
+           },
+           "node": {
+            "type": "string",
+            "enum": [
+             "mean",
+             "true"
+            ],
+            "default": "mean"
+           },
+           "ruling_planets": {
+            "type": "string",
+            "enum": [
+             "seven",
+             "classic_five"
+            ],
+            "default": "seven"
+           },
+           "intercepted_owner": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_agency_propagates": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_aspect_agency": {
+            "type": "boolean",
+            "default": true
+           }
+          }
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "hi"
+          ],
+          "default": "en",
+          "description": "Echoed; names are stable English ids, localised by the caller's names layer."
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "moment": {
+           "datetime": "2000-01-01T12:00",
+           "tz": "Asia/Kolkata",
+           "lat": 19.0728,
+           "lon": 72.8826
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/KpMeta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/KpSignificators"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/kp/ruling-planets": {
+   "post": {
+    "operationId": "kpRulingPlanets",
+    "summary": "KP ruling planets",
+    "tags": [
+     "kp"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "moment"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "moment": {
+          "type": "object",
+          "description": "Local wall-clock time (no offset) and an IANA zone of the pinned tzdb; a clock fold is 409 AMBIGUOUS_LOCAL_TIME, a skipped time 422 NONEXISTENT_LOCAL_TIME. Moments 1900-2100. abs(lat) > 66 is 422 HOUSES_UNDEFINED_AT_LATITUDE on every KP route; 66.0 is served.",
+          "required": [
+           "datetime",
+           "tz",
+           "lat",
+           "lon"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "datetime": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "YYYY-MM-DDTHH:MM[:SS], local."
+           },
+           "tz": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+           },
+           "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+           },
+           "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "description": "Unknown keys and values are 400 INVALID_SETTING. kp_new and kp_vp291 are not offered in v1.",
+          "additionalProperties": false,
+          "properties": {
+           "ayanamsa": {
+            "type": "string",
+            "enum": [
+             "kp_original",
+             "lahiri",
+             "custom_deg"
+            ],
+            "default": "kp_original"
+           },
+           "custom_ayanamsa_deg": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 20,
+            "maximum": 26,
+            "description": "Only with custom_deg; a fixed offset applied as given, no nutation added."
+           },
+           "node": {
+            "type": "string",
+            "enum": [
+             "mean",
+             "true"
+            ],
+            "default": "mean"
+           },
+           "ruling_planets": {
+            "type": "string",
+            "enum": [
+             "seven",
+             "classic_five"
+            ],
+            "default": "seven"
+           },
+           "intercepted_owner": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_agency_propagates": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_aspect_agency": {
+            "type": "boolean",
+            "default": true
+           }
+          }
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "hi"
+          ],
+          "default": "en",
+          "description": "Echoed; names are stable English ids, localised by the caller's names layer."
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "moment": {
+           "datetime": "2000-01-01T12:00",
+           "tz": "Asia/Kolkata",
+           "lat": 19.0728,
+           "lon": 72.8826
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/KpMeta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/KpRulingPlanets"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/kp/horary": {
+   "post": {
+    "operationId": "kpHorary",
+    "summary": "KP horary",
+    "tags": [
+     "kp"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "moment",
+         "horary_number"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "moment": {
+          "type": "object",
+          "description": "Local wall-clock time (no offset) and an IANA zone of the pinned tzdb; a clock fold is 409 AMBIGUOUS_LOCAL_TIME, a skipped time 422 NONEXISTENT_LOCAL_TIME. Moments 1900-2100. abs(lat) > 66 is 422 HOUSES_UNDEFINED_AT_LATITUDE on every KP route; 66.0 is served.",
+          "required": [
+           "datetime",
+           "tz",
+           "lat",
+           "lon"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "datetime": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "YYYY-MM-DDTHH:MM[:SS], local."
+           },
+           "tz": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+           },
+           "lat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+           },
+           "lon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "description": "Unknown keys and values are 400 INVALID_SETTING. kp_new and kp_vp291 are not offered in v1.",
+          "additionalProperties": false,
+          "properties": {
+           "ayanamsa": {
+            "type": "string",
+            "enum": [
+             "kp_original",
+             "lahiri",
+             "custom_deg"
+            ],
+            "default": "kp_original"
+           },
+           "custom_ayanamsa_deg": {
+            "type": [
+             "number",
+             "null"
+            ],
+            "minimum": 20,
+            "maximum": 26,
+            "description": "Only with custom_deg; a fixed offset applied as given, no nutation added."
+           },
+           "node": {
+            "type": "string",
+            "enum": [
+             "mean",
+             "true"
+            ],
+            "default": "mean"
+           },
+           "ruling_planets": {
+            "type": "string",
+            "enum": [
+             "seven",
+             "classic_five"
+            ],
+            "default": "seven"
+           },
+           "intercepted_owner": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_agency_propagates": {
+            "type": "boolean",
+            "default": false
+           },
+           "node_aspect_agency": {
+            "type": "boolean",
+            "default": true
+           }
+          }
+         },
+         "lang": {
+          "type": "string",
+          "enum": [
+           "en",
+           "hi"
+          ],
+          "default": "en",
+          "description": "Echoed; names are stable English ids, localised by the caller's names layer."
+         },
+         "horary_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 249,
+          "description": "A JSON integer; 13.5, \"13\" and true are 400 INVALID_HORARY_NUMBER."
+         },
+         "horary_asc": {
+          "type": "string",
+          "enum": [
+           "sub_start",
+           "sub_mid"
+          ],
+          "default": "sub_start"
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "moment": {
+           "datetime": "2000-01-01T12:00",
+           "tz": "Asia/Kolkata",
+           "lat": 19.0728,
+           "lon": 72.8826
+          },
+          "horary_number": 108
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/KpMeta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/KpHorary"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/chart/image": {
+   "post": {
+    "operationId": "chartImage",
+    "summary": "Chart image (North, South, East Indian)",
+    "tags": [
+     "kundli"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none",
+        "ta",
+        "te",
+        "kn",
+        "ml",
+        "bn",
+        "mr",
+        "gu"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "Base of every natal request. Open on purpose so operations can extend it with allOf; every use site closes it with unevaluatedProperties false, so a misspelt option is a 400, never ignored.",
+        "type": "object",
+        "required": [
+         "birth",
+         "image"
+        ],
+        "properties": {
+         "birth": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32,
+            "description": "Must be the id of a candidate shown in the response's `candidates` (or its standard)."
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         },
+         "display_zone": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+         },
+         "image": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "style"
+          ],
+          "description": "The picture: style, format, divisional chart, label language and pixel width.",
+          "properties": {
+           "style": {
+            "type": "string",
+            "enum": [
+             "north",
+             "south",
+             "east"
+            ],
+            "description": "north: houses fixed, signs move; south and east: signs fixed."
+           },
+           "format": {
+            "type": "string",
+            "enum": [
+             "svg",
+             "png"
+            ],
+            "default": "svg"
+           },
+           "varga": {
+            "type": "string",
+            "enum": [
+             "D1",
+             "D2",
+             "D3",
+             "D4",
+             "D7",
+             "D9",
+             "D10",
+             "D12",
+             "D16",
+             "D20",
+             "D24",
+             "D27"
+            ],
+            "default": "D1",
+            "description": "D1 is drawn from /chart; any other from /chart/vargas (its own price tier)."
+           },
+           "lang": {
+            "type": "string",
+            "enum": [
+             "en",
+             "hi"
+            ],
+            "default": "en",
+            "description": "Language of the labels drawn in the picture (names glossary)."
+           },
+           "size": {
+            "type": "integer",
+            "minimum": 240,
+            "maximum": 1200,
+            "default": 480,
+            "description": "Width in pixels (the North style adds a caption band to the height)."
+           }
+          }
+         }
+        },
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "meta and data written by the gateway, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "image",
+            "chart"
+           ],
+           "properties": {
+            "image": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "style",
+              "format",
+              "varga",
+              "lang",
+              "size",
+              "media_type",
+              "encoding",
+              "content"
+             ],
+             "properties": {
+              "style": {
+               "type": "string",
+               "enum": [
+                "north",
+                "south",
+                "east"
+               ]
+              },
+              "format": {
+               "type": "string",
+               "enum": [
+                "svg",
+                "png"
+               ]
+              },
+              "varga": {
+               "$ref": "#/components/schemas/VargaId"
+              },
+              "lang": {
+               "type": "string",
+               "enum": [
+                "en",
+                "hi"
+               ]
+              },
+              "size": {
+               "type": "integer",
+               "minimum": 240,
+               "maximum": 1200
+              },
+              "media_type": {
+               "type": "string",
+               "enum": [
+                "image/svg+xml",
+                "image/png"
+               ]
+              },
+              "encoding": {
+               "type": "string",
+               "enum": [
+                "utf8",
+                "base64"
+               ],
+               "description": "utf8: content is the SVG text; base64: content is the PNG bytes in base64."
+              },
+              "content": {
+               "type": "string"
+              }
+             }
+            },
+            "chart": {
+             "type": "object",
+             "additionalProperties": false,
+             "required": [
+              "first_sign",
+              "lagna_sign",
+              "points"
+             ],
+             "description": "What the picture shows. With an unknown birth time there is no lagna: the Moon's sign is the first house.",
+             "properties": {
+              "first_sign": {
+               "$ref": "#/components/schemas/Sign"
+              },
+              "lagna_sign": {
+               "type": [
+                "integer",
+                "null"
+               ],
+               "minimum": 0,
+               "maximum": 11
+              },
+              "points": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                 "id",
+                 "sign",
+                 "house",
+                 "retrograde"
+                ],
+                "properties": {
+                 "id": {
+                  "$ref": "#/components/schemas/PointId"
+                 },
+                 "sign": {
+                  "$ref": "#/components/schemas/Sign"
+                 },
+                 "house": {
+                  "$ref": "#/components/schemas/House"
+                 },
+                 "retrograde": {
+                  "type": [
+                   "boolean",
+                   "null"
+                  ],
+                  "description": "null: not given for divisional charts or the lagna."
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
           },
           "names": {
            "$ref": "#/components/schemas/GatewayNames"
@@ -6946,6 +10844,31 @@
      }
     }
    },
+   "BlockError": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "error": {
+      "type": "object",
+      "required": [
+       "code",
+       "message"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       }
+      }
+     }
+    }
+   },
    "CalcFingerprint": {
     "type": "string",
     "pattern": "^cf_[0-9a-f]{16}$"
@@ -6992,7 +10915,6 @@
        "type": "string",
        "enum": [
         "lagna_sign",
-        "d9_lagna",
         "moon_nakshatra",
         "moon_pada",
         "moon_sign",
@@ -7453,6 +11375,10 @@
      }
     }
    },
+   "Decimal": {
+    "type": "string",
+    "pattern": "-?\\d+(\\.\\d+)?"
+   },
    "Degree": {
     "type": "number",
     "minimum": 0,
@@ -7486,7 +11412,8 @@
        "type": "object",
        "required": [
         "candidate",
-        "chart"
+        "chart",
+        "warnings"
        ],
        "additionalProperties": false,
        "properties": {
@@ -7495,6 +11422,14 @@
         },
         "chart": {
          "$ref": "#/components/schemas/ChartData"
+        },
+        "warnings": {
+         "type": "array",
+         "maxItems": 64,
+         "items": {
+          "$ref": "#/components/schemas/Warning"
+         },
+         "description": "This candidate's warnings, authoritative for candidate i: built exactly as a single answer's meta.warnings, from this candidate's resolution (its evidence class chip) and its chart (the birth panchang karana note, field pointer relative to this candidate's chart). meta.warnings is unchanged: the first listed candidate's, which is the recommended one when there is one, plus the karana notes of every chart with /candidates/<i>/chart pointers. So each karana note appears twice: once in meta.warnings under its /candidates/<i>/chart path, and once in candidates[i].warnings with a pointer relative to that candidate's chart; readers count it once. Clients show candidates[i].warnings with candidate i."
         }
        }
       }
@@ -7653,7 +11588,7 @@
     }
    },
    "GatewayNames": {
-    "description": "English and Hindi names for the ids that occur in this answer, by id family. Built by the gateway from the glossary named in api.names_version. Never a name for a withheld value.",
+    "description": "Names for the ids that occur in this answer, by id family. Built by the gateway from the glossary named in api.names_version. Never a name for a withheld value. With a regional language, an id whose name in that language is not available (or not yet reviewed) carries the English name and fallback: \"en\".",
     "type": "object",
     "additionalProperties": {
      "type": "object",
@@ -7666,6 +11601,32 @@
        },
        "hi": {
         "type": "string"
+       },
+       "ta": {
+        "type": "string"
+       },
+       "te": {
+        "type": "string"
+       },
+       "kn": {
+        "type": "string"
+       },
+       "ml": {
+        "type": "string"
+       },
+       "bn": {
+        "type": "string"
+       },
+       "mr": {
+        "type": "string"
+       },
+       "gu": {
+        "type": "string"
+       },
+       "fallback": {
+        "type": "string",
+        "const": "en",
+        "description": "Present only when a regional language was asked and this id has no name in it: the en member is the English name."
        }
       }
      }
@@ -8048,6 +12009,1002 @@
      "nadi"
     ]
    },
+   "KpChartData": {
+    "type": "object",
+    "required": [
+     "cusps",
+     "planets",
+     "intercepted"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "cusps": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+       "$ref": "#/components/schemas/KpLords"
+      }
+     },
+     "planets": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+       "$ref": "#/components/schemas/KpLords"
+      }
+     },
+     "intercepted": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "house",
+        "sign",
+        "sign_number",
+        "sign_lord"
+       ],
+       "properties": {
+        "house": {
+         "$ref": "#/components/schemas/KpHouse"
+        },
+        "sign": {
+         "$ref": "#/components/schemas/KpSignName"
+        },
+        "sign_number": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 12
+        },
+        "sign_lord": {
+         "$ref": "#/components/schemas/KpPlanetId"
+        }
+       }
+      }
+     }
+    }
+   },
+   "KpDashaPeriod": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "lord",
+     "start_jd_ut1",
+     "end_jd_ut1"
+    ],
+    "properties": {
+     "lord": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "start_jd_ut1": {
+      "type": "number"
+     },
+     "end_jd_ut1": {
+      "type": "number"
+     }
+    }
+   },
+   "KpHorary": {
+    "type": "object",
+    "required": [
+     "horary_number",
+     "horary_asc",
+     "number_row",
+     "lagna_deg",
+     "ramc_deg",
+     "solver",
+     "cusps",
+     "planets",
+     "intercepted",
+     "significators",
+     "ruling_planets",
+     "dasha"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "horary_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 249
+     },
+     "horary_asc": {
+      "type": "string",
+      "enum": [
+       "sub_start",
+       "sub_mid"
+      ]
+     },
+     "number_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kp_number",
+       "sign",
+       "sign_lord",
+       "star",
+       "star_lord",
+       "sub_lord",
+       "start_deg",
+       "end_deg",
+       "start_third_arcsec",
+       "end_third_arcsec"
+      ],
+      "properties": {
+       "kp_number": {
+        "type": "integer"
+       },
+       "sign": {
+        "$ref": "#/components/schemas/KpSignName"
+       },
+       "sign_lord": {
+        "$ref": "#/components/schemas/KpPlanetId"
+       },
+       "star": {
+        "$ref": "#/components/schemas/KpStarName"
+       },
+       "star_lord": {
+        "$ref": "#/components/schemas/KpPlanetId"
+       },
+       "sub_lord": {
+        "$ref": "#/components/schemas/KpPlanetId"
+       },
+       "start_deg": {
+        "type": "number"
+       },
+       "end_deg": {
+        "type": "number"
+       },
+       "start_third_arcsec": {
+        "type": "integer"
+       },
+       "end_third_arcsec": {
+        "type": "integer"
+       }
+      }
+     },
+     "lagna_deg": {
+      "$ref": "#/components/schemas/KpLon"
+     },
+     "ramc_deg": {
+      "type": "number"
+     },
+     "solver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "method",
+       "iterations",
+       "residual_deg"
+      ],
+      "properties": {
+       "method": {
+        "type": "string",
+        "enum": [
+         "closed_form",
+         "secant",
+         "bisection"
+        ]
+       },
+       "iterations": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 60
+       },
+       "residual_deg": {
+        "type": "number"
+       }
+      }
+     },
+     "cusps": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+       "$ref": "#/components/schemas/KpLords"
+      }
+     },
+     "planets": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+       "$ref": "#/components/schemas/KpLords"
+      }
+     },
+     "intercepted": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "house",
+        "sign",
+        "sign_number",
+        "sign_lord"
+       ],
+       "properties": {
+        "house": {
+         "$ref": "#/components/schemas/KpHouse"
+        },
+        "sign": {
+         "$ref": "#/components/schemas/KpSignName"
+        },
+        "sign_number": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 12
+        },
+        "sign_lord": {
+         "$ref": "#/components/schemas/KpPlanetId"
+        }
+       }
+      }
+     },
+     "significators": {
+      "$ref": "#/components/schemas/KpSignificators"
+     },
+     "ruling_planets": {
+      "$ref": "#/components/schemas/KpRulingPlanets"
+     },
+     "dasha": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "mahadasha",
+       "balance"
+      ],
+      "properties": {
+       "mahadasha": {
+        "$ref": "#/components/schemas/KpDashaPeriod"
+       },
+       "antardasha": {
+        "$ref": "#/components/schemas/KpDashaPeriod"
+       },
+       "pratyantar": {
+        "$ref": "#/components/schemas/KpDashaPeriod"
+       },
+       "balance": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "lord",
+         "years",
+         "months",
+         "days",
+         "remaining_years",
+         "elapsed_fraction"
+        ],
+        "properties": {
+         "lord": {
+          "$ref": "#/components/schemas/KpPlanetId"
+         },
+         "years": {
+          "type": "integer"
+         },
+         "months": {
+          "type": "integer"
+         },
+         "days": {
+          "type": "integer"
+         },
+         "remaining_years": {
+          "type": "number"
+         },
+         "elapsed_fraction": {
+          "type": "number"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "KpHouse": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 12
+   },
+   "KpLang": {
+    "type": "string",
+    "enum": [
+     "en",
+     "hi"
+    ],
+    "default": "en",
+    "description": "Echoed; names are stable English ids, localised by the caller's names layer."
+   },
+   "KpLevelEntry": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "planet",
+     "reason"
+    ],
+    "properties": {
+     "planet": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "reason": {
+      "type": "string",
+      "enum": [
+       "in_star_of_occupant",
+       "occupant",
+       "in_star_of_owner",
+       "cusp_sign_owner",
+       "intercepted_sign_owner",
+       "via_node_agency"
+      ]
+     }
+    }
+   },
+   "KpLon": {
+    "type": "number",
+    "minimum": 0,
+    "exclusiveMaximum": 360
+   },
+   "KpLords": {
+    "type": "object",
+    "required": [
+     "lon",
+     "sign",
+     "sign_number",
+     "sign_lord",
+     "star",
+     "star_number",
+     "star_lord",
+     "sub_lord",
+     "sub_sub_lord",
+     "kp_number",
+     "boundary_distance_arcsec"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "house": {
+      "$ref": "#/components/schemas/KpHouse"
+     },
+     "id": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "lon": {
+      "$ref": "#/components/schemas/KpLon"
+     },
+     "sign": {
+      "$ref": "#/components/schemas/KpSignName"
+     },
+     "sign_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+     },
+     "sign_lord": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "star": {
+      "$ref": "#/components/schemas/KpStarName"
+     },
+     "star_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 27
+     },
+     "star_lord": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "sub_lord": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "sub_sub_lord": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "kp_number": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 249
+     },
+     "boundary_distance_arcsec": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Arc to the nearer edge of the KP-number row (0.1 arcsecond)."
+     },
+     "on_boundary_by_construction": {
+      "type": "boolean",
+      "description": "Horary cusp 1 only: its row is the horary number's row, never a float lookup."
+     },
+     "speed": {
+      "type": "number",
+      "description": "Sidereal degrees per day."
+     },
+     "retrograde": {
+      "type": "boolean"
+     },
+     "pada": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4
+     }
+    }
+   },
+   "KpMeta": {
+    "type": "object",
+    "description": "The common envelope members (Meta) without preset_id, plus the KP basis of every value.",
+    "required": [
+     "request_id",
+     "engine_version",
+     "ruleset_version",
+     "settings",
+     "settings_hash",
+     "data_versions",
+     "calc_fingerprint",
+     "computed_at",
+     "api_version",
+     "warnings",
+     "attribution",
+     "ayanamsa",
+     "house_system",
+     "node",
+     "jd_tt",
+     "jd_ut1",
+     "delta_t_s",
+     "tables",
+     "lang"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "engine_version": {
+      "$ref": "#/components/schemas/EngineVersion"
+     },
+     "ruleset_version": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "ayanamsa",
+       "custom_ayanamsa_deg",
+       "node",
+       "ruling_planets",
+       "intercepted_owner",
+       "node_agency_propagates",
+       "node_aspect_agency"
+      ],
+      "properties": {
+       "ayanamsa": {
+        "type": "string"
+       },
+       "custom_ayanamsa_deg": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "node": {
+        "type": "string"
+       },
+       "ruling_planets": {
+        "type": "string"
+       },
+       "intercepted_owner": {
+        "type": "boolean"
+       },
+       "node_agency_propagates": {
+        "type": "boolean"
+       },
+       "node_aspect_agency": {
+        "type": "boolean"
+       },
+       "horary_asc": {
+        "type": "string",
+        "enum": [
+         "sub_start",
+         "sub_mid"
+        ]
+       }
+      }
+     },
+     "settings_hash": {
+      "$ref": "#/components/schemas/SettingsHash"
+     },
+     "data_versions": {
+      "$ref": "#/components/schemas/DataVersions"
+     },
+     "calc_fingerprint": {
+      "$ref": "#/components/schemas/CalcFingerprint"
+     },
+     "computed_at": {
+      "type": "string",
+      "format": "date-time"
+     },
+     "api_version": {
+      "type": "string",
+      "const": "v1"
+     },
+     "warnings": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+       "$ref": "#/components/schemas/Warning"
+      }
+     },
+     "attribution": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "$ref": "#/components/schemas/Attribution"
+      }
+     },
+     "ayanamsa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "mean_deg",
+       "true_deg"
+      ],
+      "description": "true_deg is the amount subtracted from tropical apparent longitudes: kp_original mean + nutation in longitude; lahiri the served Lahiri of the default preset (mean + offset on its equinox basis, as /chart); custom_deg mean = true.",
+      "properties": {
+       "id": {
+        "type": "string",
+        "enum": [
+         "kp_original",
+         "lahiri",
+         "custom_deg"
+        ]
+       },
+       "mean_deg": {
+        "type": "number"
+       },
+       "true_deg": {
+        "type": "number"
+       },
+       "offset_arcsec": {
+        "type": "number",
+        "description": "lahiri only: the served preset offset (mean_deg includes it)."
+       },
+       "equinox_basis": {
+        "type": "string",
+        "enum": [
+         "true_equinox",
+         "mean_equinox"
+        ],
+        "description": "lahiri only: the served preset basis; true_equinox adds no nutation."
+       }
+      }
+     },
+     "house_system": {
+      "type": "string",
+      "const": "placidus"
+     },
+     "node": {
+      "type": "string",
+      "enum": [
+       "mean",
+       "true"
+      ]
+     },
+     "jd_tt": {
+      "type": "number"
+     },
+     "jd_ut1": {
+      "type": "number"
+     },
+     "delta_t_s": {
+      "type": "number"
+     },
+     "tables": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string",
+       "maxLength": 96
+      },
+      "description": "Keyed tables and the computed 249 table used, as id@version#hash."
+     },
+     "lang": {
+      "$ref": "#/components/schemas/KpLang"
+     }
+    }
+   },
+   "KpPlanetId": {
+    "type": "string",
+    "enum": [
+     "Su",
+     "Mo",
+     "Ma",
+     "Me",
+     "Ju",
+     "Ve",
+     "Sa",
+     "Ra",
+     "Ke"
+    ]
+   },
+   "KpPlanetLevel": {
+    "type": "array",
+    "maxItems": 12,
+    "items": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "house",
+      "reason"
+     ],
+     "properties": {
+      "house": {
+       "$ref": "#/components/schemas/KpHouse"
+      },
+      "reason": {
+       "type": "string",
+       "enum": [
+        "occupied_by_star_lord",
+        "occupied",
+        "owned_by_star_lord",
+        "owned",
+        "intercepted_sign_owner",
+        "via_node_agency"
+       ]
+      }
+     }
+    }
+   },
+   "KpRp": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "planet",
+     "retrograde",
+     "in_star_of_retrograde",
+     "classic_five"
+    ],
+    "properties": {
+     "planet": {
+      "$ref": "#/components/schemas/KpPlanetId"
+     },
+     "retrograde": {
+      "type": "boolean"
+     },
+     "in_star_of_retrograde": {
+      "type": "boolean"
+     },
+     "classic_five": {
+      "type": "boolean"
+     }
+    }
+   },
+   "KpRpTriple": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sign_lord",
+     "star_lord"
+    ],
+    "properties": {
+     "sign_lord": {
+      "$ref": "#/components/schemas/KpRp"
+     },
+     "star_lord": {
+      "$ref": "#/components/schemas/KpRp"
+     },
+     "sub_lord": {
+      "$ref": "#/components/schemas/KpRp"
+     }
+    }
+   },
+   "KpRulingPlanets": {
+    "type": "object",
+    "description": "Seven RPs by default; classic_five omits the two sub lords. Day lord of the sunrise-to-sunrise day (apparent sunrise, Sun centre at -50 arcmin).",
+    "required": [
+     "set",
+     "day_lord",
+     "lagna",
+     "moon",
+     "classic_five",
+     "node_proxies",
+     "lagna_lon",
+     "sunrise_used"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "set": {
+      "type": "string",
+      "enum": [
+       "seven",
+       "classic_five"
+      ]
+     },
+     "day_lord": {
+      "$ref": "#/components/schemas/KpRp"
+     },
+     "lagna": {
+      "$ref": "#/components/schemas/KpRpTriple"
+     },
+     "moon": {
+      "$ref": "#/components/schemas/KpRpTriple"
+     },
+     "classic_five": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+       "$ref": "#/components/schemas/KpPlanetId"
+      }
+     },
+     "node_proxies": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "planet",
+        "rp",
+        "reason"
+       ],
+       "properties": {
+        "planet": {
+         "type": "string",
+         "enum": [
+          "Ra",
+          "Ke"
+         ]
+        },
+        "rp": {
+         "$ref": "#/components/schemas/KpPlanetId"
+        },
+        "reason": {
+         "type": "string",
+         "enum": [
+          "conjunction",
+          "in_sign_of_rp"
+         ]
+        }
+       }
+      }
+     },
+     "lagna_lon": {
+      "$ref": "#/components/schemas/KpLon"
+     },
+     "lagna_basis": {
+      "type": "string",
+      "enum": [
+       "real_sky_at_moment"
+      ]
+     },
+     "sunrise_used": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "model",
+       "sunrise_jd_ut1",
+       "vara_date",
+       "before_sunrise"
+      ],
+      "properties": {
+       "model": {
+        "type": "string",
+        "const": "centre_fixed_minus_50arcmin"
+       },
+       "sunrise_jd_ut1": {
+        "type": "number"
+       },
+       "vara_date": {
+        "type": "string",
+        "format": "date"
+       },
+       "before_sunrise": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
+   "KpSignName": {
+    "type": "string",
+    "enum": [
+     "Aries",
+     "Taurus",
+     "Gemini",
+     "Cancer",
+     "Leo",
+     "Virgo",
+     "Libra",
+     "Scorpio",
+     "Sagittarius",
+     "Capricorn",
+     "Aquarius",
+     "Pisces"
+    ]
+   },
+   "KpSignificators": {
+    "type": "object",
+    "required": [
+     "houses",
+     "planets"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "houses": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "house",
+        "owner",
+        "levels",
+        "strongest"
+       ],
+       "properties": {
+        "house": {
+         "$ref": "#/components/schemas/KpHouse"
+        },
+        "owner": {
+         "$ref": "#/components/schemas/KpPlanetId"
+        },
+        "levels": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "A",
+          "B",
+          "C",
+          "D"
+         ],
+         "properties": {
+          "A": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/KpLevelEntry"
+           }
+          },
+          "B": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/KpLevelEntry"
+           }
+          },
+          "C": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/KpLevelEntry"
+           }
+          },
+          "D": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/KpLevelEntry"
+           }
+          }
+         }
+        },
+        "strongest": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "planet",
+           "level"
+          ],
+          "properties": {
+           "planet": {
+            "$ref": "#/components/schemas/KpPlanetId"
+           },
+           "level": {
+            "type": "string",
+            "enum": [
+             "A",
+             "B",
+             "C",
+             "D"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "planets": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "planet",
+        "level1",
+        "level2",
+        "level3",
+        "level4"
+       ],
+       "properties": {
+        "planet": {
+         "$ref": "#/components/schemas/KpPlanetId"
+        },
+        "level1": {
+         "$ref": "#/components/schemas/KpPlanetLevel"
+        },
+        "level2": {
+         "$ref": "#/components/schemas/KpPlanetLevel"
+        },
+        "level3": {
+         "$ref": "#/components/schemas/KpPlanetLevel"
+        },
+        "level4": {
+         "$ref": "#/components/schemas/KpPlanetLevel"
+        },
+        "agent_of": {
+         "type": "array",
+         "description": "Rahu and Ketu only: the planets the node represents, in the fixed order conjunction, aspect, sign_lord. The order is not a strength ranking.",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "planet",
+           "via"
+          ],
+          "properties": {
+           "planet": {
+            "$ref": "#/components/schemas/KpPlanetId"
+           },
+           "via": {
+            "type": "string",
+            "enum": [
+             "conjunction",
+             "aspect",
+             "sign_lord"
+            ]
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "KpStarName": {
+    "type": "string",
+    "enum": [
+     "Ashwini",
+     "Bharani",
+     "Krittika",
+     "Rohini",
+     "Mrigashira",
+     "Ardra",
+     "Punarvasu",
+     "Pushya",
+     "Ashlesha",
+     "Magha",
+     "Purva Phalguni",
+     "Uttara Phalguni",
+     "Hasta",
+     "Chitra",
+     "Swati",
+     "Vishakha",
+     "Anuradha",
+     "Jyeshtha",
+     "Mula",
+     "Purva Ashadha",
+     "Uttara Ashadha",
+     "Shravana",
+     "Dhanishta",
+     "Shatabhisha",
+     "Purva Bhadrapada",
+     "Uttara Bhadrapada",
+     "Revati"
+    ]
+   },
    "LabelKey": {
     "type": "string",
     "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+){1,5}$",
@@ -8238,6 +13195,391 @@
      }
     }
    },
+   "MatchBatchData": {
+    "type": "object",
+    "required": [
+     "seeker_role",
+     "include",
+     "rank_by",
+     "rows",
+     "ranking",
+     "ranking_basis",
+     "summary",
+     "units",
+     "disclaimer"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "seeker_role": {
+      "type": "string",
+      "enum": [
+       "bride",
+       "groom"
+      ]
+     },
+     "include": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "rank_by": {
+      "type": "string"
+     },
+     "rows": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "error": {
+         "type": "object"
+        },
+        "rank_key_null": {
+         "type": "boolean",
+         "const": true
+        },
+        "porutham": {
+         "oneOf": [
+          {
+           "$ref": "#/components/schemas/PoruthamData"
+          },
+          {
+           "$ref": "#/components/schemas/BlockError"
+          }
+         ]
+        },
+        "papasamyam": {
+         "oneOf": [
+          {
+           "$ref": "#/components/schemas/PapasamyamData"
+          },
+          {
+           "$ref": "#/components/schemas/BlockError"
+          }
+         ]
+        },
+        "ashtakoot": {
+         "oneOf": [
+          {
+           "$ref": "#/components/schemas/AshtakootData"
+          },
+          {
+           "$ref": "#/components/schemas/BlockError"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "ranking": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ranking_basis": {
+      "type": "string",
+      "const": "count of traditional porutham indicators; not a measure of compatibility between people"
+     },
+     "summary": {
+      "type": "object",
+      "required": [
+       "candidates",
+       "complete",
+       "vetoed",
+       "errors",
+       "rank_key_null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "candidates": {
+        "type": "integer"
+       },
+       "complete": {
+        "type": "integer"
+       },
+       "vetoed": {
+        "type": "integer"
+       },
+       "errors": {
+        "type": "integer"
+       },
+       "rank_key_null": {
+        "type": "integer"
+       }
+      }
+     },
+     "units": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Engine-side statement of the FINAL-SPEC section 6 arithmetic for this call (completed candidates only); the platform charges and settles."
+     },
+     "disclaimer": {
+      "type": "string"
+     }
+    }
+   },
+   "MatchDoshasData": {
+    "type": "object",
+    "description": "Nadi and Bhakoot are the koota objects /match/ashtakoot serves for the same input (invariant); manglik is the /match/manglik consumer body.",
+    "required": [
+     "roles",
+     "ruleset",
+     "sides",
+     "directions",
+     "manglik"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "roles": {
+      "type": "string",
+      "enum": [
+       "a_bride_b_groom",
+       "a_groom_b_bride",
+       "none"
+      ]
+     },
+     "ruleset": {
+      "type": "string",
+      "maxLength": 32
+     },
+     "sides": {
+      "type": "object",
+      "required": [
+       "a",
+       "b"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "a": {
+        "$ref": "#/components/schemas/MoonSide"
+       },
+       "b": {
+        "$ref": "#/components/schemas/MoonSide"
+       }
+      }
+     },
+     "directions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": {
+       "type": "object",
+       "required": [
+        "roles",
+        "nadi",
+        "bhakoot",
+        "bhakoot_relation"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "roles": {
+         "type": "string",
+         "enum": [
+          "a_bride_b_groom",
+          "a_groom_b_bride"
+         ]
+        },
+        "nadi": {
+         "oneOf": [
+          {
+           "type": "object",
+           "required": [
+            "id",
+            "score",
+            "max",
+            "bride_value",
+            "groom_value"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "$ref": "#/components/schemas/KootaId"
+            },
+            "score": {
+             "type": "number"
+            },
+            "max": {
+             "type": "integer"
+            },
+            "bride_value": {
+             "type": "string"
+            },
+            "groom_value": {
+             "type": "string"
+            },
+            "dosha": {
+             "type": "boolean"
+            },
+            "cancelled_by": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
+            "explanation_key": {
+             "$ref": "#/components/schemas/LabelKey"
+            }
+           }
+          },
+          {
+           "type": "object",
+           "required": [
+            "id",
+            "available",
+            "reason",
+            "label_key"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "$ref": "#/components/schemas/KootaId"
+            },
+            "available": {
+             "type": "boolean",
+             "const": false
+            },
+            "reason": {
+             "type": "string",
+             "enum": [
+              "TABLE_CELL_OPEN",
+              "TABLE_UNAVAILABLE"
+             ]
+            },
+            "table_ref": {
+             "type": "string",
+             "maxLength": 64
+            },
+            "label_key": {
+             "type": "string",
+             "const": "match.koota.unavailable"
+            }
+           }
+          }
+         ]
+        },
+        "bhakoot": {
+         "oneOf": [
+          {
+           "type": "object",
+           "required": [
+            "id",
+            "score",
+            "max",
+            "bride_value",
+            "groom_value"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "$ref": "#/components/schemas/KootaId"
+            },
+            "score": {
+             "type": "number"
+            },
+            "max": {
+             "type": "integer"
+            },
+            "bride_value": {
+             "type": "string"
+            },
+            "groom_value": {
+             "type": "string"
+            },
+            "dosha": {
+             "type": "boolean"
+            },
+            "cancelled_by": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             }
+            },
+            "explanation_key": {
+             "$ref": "#/components/schemas/LabelKey"
+            }
+           }
+          },
+          {
+           "type": "object",
+           "required": [
+            "id",
+            "available",
+            "reason",
+            "label_key"
+           ],
+           "additionalProperties": false,
+           "properties": {
+            "id": {
+             "$ref": "#/components/schemas/KootaId"
+            },
+            "available": {
+             "type": "boolean",
+             "const": false
+            },
+            "reason": {
+             "type": "string",
+             "enum": [
+              "TABLE_CELL_OPEN",
+              "TABLE_UNAVAILABLE"
+             ]
+            },
+            "table_ref": {
+             "type": "string",
+             "maxLength": 64
+            },
+            "label_key": {
+             "type": "string",
+             "const": "match.koota.unavailable"
+            }
+           }
+          }
+         ]
+        },
+        "bhakoot_relation": {
+         "type": "string",
+         "enum": [
+          "1/1",
+          "2/12",
+          "3/11",
+          "4/10",
+          "5/9",
+          "6/8",
+          "1/7"
+         ]
+        }
+       }
+      }
+     },
+     "manglik": {
+      "type": "object",
+      "required": [
+       "a",
+       "b",
+       "both_manglik"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "a": {
+        "$ref": "#/components/schemas/ManglikData"
+       },
+       "b": {
+        "$ref": "#/components/schemas/ManglikData"
+       },
+       "both_manglik": {
+        "type": "boolean"
+       }
+      }
+     }
+    }
+   },
    "MaybeSpan": {
     "oneOf": [
      {
@@ -8375,6 +13717,26 @@
        "$ref": "#/components/schemas/SourceLabel"
       },
       "description": "Grade and citation id of every served table value that has one; never dropped by the envelope."
+     }
+    }
+   },
+   "MoonSide": {
+    "type": "object",
+    "required": [
+     "nakshatra",
+     "pada",
+     "sign"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "nakshatra": {
+      "$ref": "#/components/schemas/Nakshatra"
+     },
+     "pada": {
+      "$ref": "#/components/schemas/Pada"
+     },
+     "sign": {
+      "$ref": "#/components/schemas/Sign"
      }
     }
    },
@@ -8787,6 +14149,351 @@
      }
     }
    },
+   "PapaSide": {
+    "type": "object",
+    "required": [
+     "grid",
+     "totals",
+     "complete",
+     "reference_signs"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "grid": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "reference",
+        "planet",
+        "sign",
+        "available"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "reference": {
+         "type": "string",
+         "enum": [
+          "lagna",
+          "moon",
+          "venus"
+         ]
+        },
+        "weight": {
+         "oneOf": [
+          {
+           "$ref": "#/components/schemas/Decimal"
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "planet": {
+         "type": "string",
+         "enum": [
+          "mars",
+          "saturn",
+          "sun",
+          "rahu",
+          "ketu"
+         ]
+        },
+        "sign": {
+         "$ref": "#/components/schemas/Sign"
+        },
+        "available": {
+         "type": "boolean"
+        },
+        "house": {
+         "type": "integer"
+        },
+        "counted": {
+         "type": "boolean"
+        },
+        "reason": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "totals": {
+      "type": "object"
+     },
+     "complete": {
+      "type": "boolean"
+     },
+     "reference_signs": {
+      "type": "object",
+      "required": [
+       "lagna",
+       "moon",
+       "venus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "lagna": {
+        "oneOf": [
+         {
+          "$ref": "#/components/schemas/Sign"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "moon": {
+        "$ref": "#/components/schemas/Sign"
+       },
+       "venus": {
+        "$ref": "#/components/schemas/Sign"
+       }
+      }
+     }
+    }
+   },
+   "PapasamyamData": {
+    "type": "object",
+    "required": [
+     "roles",
+     "verdict",
+     "planets",
+     "ruleset_version",
+     "settings",
+     "tables",
+     "settings_hash",
+     "engine_version",
+     "disclaimer"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "roles": {
+      "type": "string",
+      "enum": [
+       "a_bride_b_groom",
+       "a_groom_b_bride",
+       "none"
+      ]
+     },
+     "bride": {
+      "$ref": "#/components/schemas/PapaSide"
+     },
+     "groom": {
+      "$ref": "#/components/schemas/PapaSide"
+     },
+     "a": {
+      "$ref": "#/components/schemas/PapaSide"
+     },
+     "b": {
+      "$ref": "#/components/schemas/PapaSide"
+     },
+     "verdict": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "rule",
+         "balanced",
+         "difference",
+         "higher_side",
+         "text"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "rule": {
+          "type": "string",
+          "enum": [
+           "female_le_male_plus1@1",
+           "abs_diff_le1@1"
+          ]
+         },
+         "balanced": {
+          "type": "boolean"
+         },
+         "difference": {
+          "$ref": "#/components/schemas/Decimal"
+         },
+         "higher_side": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "text": {
+          "type": "string"
+         }
+        }
+       }
+      ]
+     },
+     "verdict_reason": {
+      "type": "string",
+      "enum": [
+       "ROLES_REQUIRED",
+       "RULE_UNSOURCED",
+       "TIME_UNKNOWN_FOR_FIELD"
+      ]
+     },
+     "planets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "ruleset_version": {
+      "type": "string",
+      "const": "papasamyam_v1"
+     },
+     "settings": {
+      "type": "object"
+     },
+     "tables": {
+      "type": "object"
+     },
+     "settings_hash": {
+      "type": "string",
+      "pattern": "[0-9a-f]{64}"
+     },
+     "engine_version": {
+      "type": "string"
+     },
+     "disclaimer": {
+      "type": "string"
+     }
+    }
+   },
+   "PitraData": {
+    "type": "object",
+    "required": [
+     "present",
+     "partial",
+     "default_rules",
+     "rules_matched",
+     "rules",
+     "label_key",
+     "rule"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "present": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Unknown birth time: true or null, never false."
+     },
+     "partial": {
+      "type": "boolean"
+     },
+     "reason": {
+      "type": "string",
+      "const": "time_unknown"
+     },
+     "default_rules": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/PitraRuleId"
+      }
+     },
+     "rules_matched": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/PitraRuleId"
+      }
+     },
+     "rules": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "$ref": "#/components/schemas/PitraRow"
+      }
+     },
+     "base_rate_sample": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "label_key": {
+      "$ref": "#/components/schemas/LabelKey"
+     },
+     "table": {
+      "type": "string",
+      "maxLength": 64
+     },
+     "rule": {
+      "$ref": "#/components/schemas/RuleMetaOut"
+     }
+    }
+   },
+   "PitraRow": {
+    "type": "object",
+    "required": [
+     "id",
+     "enabled",
+     "status",
+     "source",
+     "base_rate_pct",
+     "applies",
+     "via"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "$ref": "#/components/schemas/PitraRuleId"
+     },
+     "enabled": {
+      "type": "boolean",
+      "const": true
+     },
+     "status": {
+      "$ref": "#/components/schemas/RuleStatus"
+     },
+     "source": {
+      "type": "string",
+      "maxLength": 600
+     },
+     "base_rate_pct": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+     },
+     "applies": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "available": {
+      "type": "boolean",
+      "const": false
+     },
+     "reason": {
+      "type": "string",
+      "const": "time_unknown"
+     },
+     "via": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+       "type": "string",
+       "maxLength": 32
+      }
+     }
+    }
+   },
+   "PitraRuleId": {
+    "type": "string",
+    "enum": [
+     "pd_sun_rahu_conj",
+     "pd_9th_lord_dusthana"
+    ],
+    "description": "RJ-DOSHAS-TK-2 ruling 5: the two rules served in v1 (default pd_sun_rahu_conj)."
+   },
    "PlanetId": {
     "type": "string",
     "enum": [
@@ -8892,6 +14599,343 @@
      "Ke"
     ]
    },
+   "PoruthamData": {
+    "type": "object",
+    "required": [
+     "system",
+     "roles",
+     "count_bride_to_groom",
+     "count_groom_to_bride",
+     "rows",
+     "total",
+     "available_total",
+     "max_total",
+     "complete",
+     "vetoed",
+     "vetoed_by",
+     "notes",
+     "ruleset_version",
+     "settings",
+     "tables",
+     "settings_hash",
+     "engine_version",
+     "disclaimer"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "system": {
+      "type": "string",
+      "const": "tamil_10"
+     },
+     "roles": {
+      "type": "string",
+      "enum": [
+       "a_bride_b_groom",
+       "a_groom_b_bride",
+       "none"
+      ]
+     },
+     "count_bride_to_groom": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 27
+     },
+     "count_groom_to_bride": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 27
+     },
+     "rows": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+       "$ref": "#/components/schemas/PoruthamRow"
+      }
+     },
+     "total": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Decimal"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "available_total": {
+      "$ref": "#/components/schemas/Decimal"
+     },
+     "max_total": {
+      "type": "integer",
+      "const": 10
+     },
+     "complete": {
+      "type": "boolean"
+     },
+     "vetoed": {
+      "type": "boolean"
+     },
+     "vetoed_by": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "rajju",
+        "vedha"
+       ]
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "same_nakshatra"
+       ]
+      }
+     },
+     "directions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "$ref": "#/components/schemas/PoruthamDirection"
+      }
+     },
+     "ruleset_version": {
+      "type": "string",
+      "const": "porutham_v1"
+     },
+     "settings": {
+      "type": "object"
+     },
+     "tables": {
+      "type": "object"
+     },
+     "settings_hash": {
+      "type": "string",
+      "pattern": "[0-9a-f]{64}"
+     },
+     "engine_version": {
+      "type": "string"
+     },
+     "disclaimer": {
+      "type": "string"
+     },
+     "papasamyam": {
+      "$ref": "#/components/schemas/PapasamyamData"
+     }
+    }
+   },
+   "PoruthamDirection": {
+    "type": "object",
+    "required": [
+     "roles",
+     "count_bride_to_groom",
+     "count_groom_to_bride",
+     "rows",
+     "total",
+     "available_total",
+     "max_total",
+     "complete",
+     "vetoed",
+     "vetoed_by",
+     "notes"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "roles": {
+      "type": "string",
+      "enum": [
+       "a_bride_b_groom",
+       "a_groom_b_bride"
+      ]
+     },
+     "count_bride_to_groom": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 27
+     },
+     "count_groom_to_bride": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 27
+     },
+     "rows": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+       "$ref": "#/components/schemas/PoruthamRow"
+      }
+     },
+     "total": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Decimal"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "available_total": {
+      "$ref": "#/components/schemas/Decimal"
+     },
+     "max_total": {
+      "type": "integer",
+      "const": 10
+     },
+     "complete": {
+      "type": "boolean"
+     },
+     "vetoed": {
+      "type": "boolean"
+     },
+     "vetoed_by": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "rajju",
+        "vedha"
+       ]
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "same_nakshatra"
+       ]
+      }
+     }
+    }
+   },
+   "PoruthamRow": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "name_hi",
+     "name_local",
+     "name_local_reason",
+     "available"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "$ref": "#/components/schemas/PoruthamRowId"
+     },
+     "name": {
+      "type": "string"
+     },
+     "name_hi": {
+      "type": "string"
+     },
+     "name_local": {
+      "type": "null"
+     },
+     "name_local_reason": {
+      "type": "string",
+      "const": "NAME_PENDING"
+     },
+     "available": {
+      "type": "boolean"
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "uthamam",
+       "madhyamam",
+       "pass",
+       "fail"
+      ]
+     },
+     "value": {
+      "$ref": "#/components/schemas/Decimal"
+     },
+     "basis": {
+      "type": "object"
+     },
+     "veto": {
+      "type": "boolean"
+     },
+     "label": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string",
+      "enum": [
+       "TABLE_UNAVAILABLE",
+       "TABLE_CELL_OPEN",
+       "AMBIGUOUS_INPUT",
+       "RULE_OPEN",
+       "DATA_INTEGRITY"
+      ]
+     },
+     "groom_in_bride_row": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "bride_in_groom_row": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "candidates": {
+      "type": "object"
+     },
+     "table": {
+      "type": "string"
+     },
+     "table_ref": {
+      "type": "string"
+     },
+     "message": {
+      "type": "string"
+     }
+    },
+    "if": {
+     "properties": {
+      "available": {
+       "const": true
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "level",
+      "value",
+      "basis"
+     ]
+    },
+    "else": {
+     "required": [
+      "reason"
+     ]
+    }
+   },
+   "PoruthamRowId": {
+    "type": "string",
+    "enum": [
+     "dina",
+     "gana",
+     "mahendra",
+     "stree_deergha",
+     "yoni",
+     "rasi",
+     "rasi_adhipati",
+     "vasya",
+     "rajju",
+     "vedha"
+    ]
+   },
    "PresetId": {
     "type": "string",
     "enum": [
@@ -8958,7 +15002,6 @@
        "type": "string",
        "enum": [
         "lagna_sign",
-        "d9_lagna",
         "moon_nakshatra",
         "moon_pada",
         "moon_sign",
@@ -9192,6 +15235,50 @@
      }
     }
    },
+   "RuleMetaOut": {
+    "type": "object",
+    "required": [
+     "id",
+     "source",
+     "school",
+     "version",
+     "status"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "maxLength": 48
+     },
+     "source": {
+      "type": "string",
+      "maxLength": 600
+     },
+     "school": {
+      "type": "string",
+      "maxLength": 48
+     },
+     "version": {
+      "type": "string",
+      "maxLength": 8
+     },
+     "status": {
+      "$ref": "#/components/schemas/RuleStatus"
+     },
+     "rule_cards": {
+      "type": "string",
+      "maxLength": 32
+     }
+    }
+   },
+   "RuleStatus": {
+    "type": "string",
+    "enum": [
+     "CITED",
+     "POPULAR_CONVENTION",
+     "OFF-UNTIL-SOURCE"
+    ]
+   },
    "SadeSatiData": {
     "type": "object",
     "required": [
@@ -9207,6 +15294,16 @@
      "horizon_end": {
       "type": "string",
       "format": "date"
+     },
+     "not_included": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "dhaiya"
+       ]
+      },
+      "description": "Consumer view only, the same bytes on every successful consumer answer, whatever the horizon holds: [dhaiya]."
      },
      "rows": {
       "type": "array",
@@ -9253,7 +15350,7 @@
         "near_boundary": {
          "type": "boolean",
          "const": true,
-         "description": "As DashaPeriod.near_boundary."
+         "description": "`near_boundary` is true when a date in this row could fall on the adjacent day: Saturn changes sign within about a minute of midnight on the clock used for the dates, or the birth place's historical clock is uncertain on that date (more than one clock applies). Under a `display_zone`, only the first condition is checked."
         },
         "start_preset_id": {
          "$ref": "#/components/schemas/PresetId"
@@ -9840,7 +15937,8 @@
     "type": "object",
     "required": [
      "kind",
-     "date"
+     "date",
+     "near_boundary"
     ],
     "additionalProperties": false,
     "properties": {
@@ -9876,6 +15974,10 @@
       "type": "string",
       "maxLength": 32
      },
+     "near_boundary": {
+      "type": "boolean",
+      "description": "Always present on an ekadashi entry, never null. It never changes the date or rule_case. A flagged date can fall one day either side in a printed almanac; each flagged entry has an EKADASHI_NEAR_BOUNDARY warning (label vrat.near_boundary). No margin in seconds is served."
+     },
      "parana": {
       "$ref": "#/components/schemas/TimeSpan"
      }
@@ -9901,6 +16003,7 @@
        "MOON_NEAR_NAKSHATRA_EDGE",
        "DASHA_BOUNDARY_NEAR_BIRTH",
        "CONVENTION_CONTESTED",
+       "EKADASHI_NEAR_BOUNDARY",
        "ENGINE_VERSION_CHANGED",
        "PREDICTED_DELTA_T",
        "COMPAT_PRESET_KNOWN_ERROR",
@@ -9926,7 +16029,7 @@
      },
      "label_key": {
       "$ref": "#/components/schemas/LabelKey",
-      "description": "CONVENTION_CONTESTED on a served Amavasya karana (half-tithi 59 naga, 60 chatushpada; /panchang/day limbs, /chart birth_panchang, the batch panchang item; field = the karana pointer) carries karana.amavasya_order_contested."
+      "description": "CONVENTION_CONTESTED on a served Amavasya karana carries karana.amavasya_order_contested. EKADASHI_NEAR_BOUNDARY carries vrat.near_boundary."
      },
      "params": {
       "type": "object",
@@ -10409,6 +16512,10 @@
   {
    "name": "geo",
    "description": "Place search and the nearest listed place."
+  },
+  {
+   "name": "kp",
+   "description": "Titli Astro API routes."
   },
   {
    "name": "kundli",
