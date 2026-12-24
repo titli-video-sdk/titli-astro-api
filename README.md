@@ -2,7 +2,7 @@
 
 Vedic astrology and panchang API of the [Titli Video SDK](https://videosdk.titliapp.com) platform:
 birth chart (kundli), divisional charts, bhava chalit, graha drishti, transits, ashtakavarga, Vimshottari dasha,
-manglik, sade sati, kaal sarpa, natal yogas, kundli matching, day and month panchang, Ekadashi dates, place
+manglik, sade sati, natal yogas, kundli matching, day and month panchang, Ekadashi dates, place
 search and more, with names in English and Hindi. The same account, keys and prepaid balance as your
 video and chat.
 
@@ -20,19 +20,23 @@ prediction.
 | Path | What it is |
 | --- | --- |
 | `openapi/titli-astro-api.openapi.json` | A copy of the official OpenAPI 3.1 file (production server, Basic auth, every error response) |
-| `postman/Titli-Astro-API.postman_collection.json` | Postman collection of every switched-on call (23 routes) |
+| `postman/Titli-Astro-API.postman_collection.json` | Postman collection of every switched-on call (22 routes) |
 | `examples/curl.sh` | Birth chart with curl |
 | `examples/node.mjs` | Birth chart from Node.js 18+ (built-in `fetch`) |
 | `examples/python.py` | Birth chart from Python 3 (standard library only) |
 
 ## Switched on in early access
 
-Every route in the OpenAPI file is switched on since 24 December 2026 (23 routes): place search, nearest
+Every route in the OpenAPI file is switched on since 24 December 2026 (22 routes): place search, nearest
 listed place, birth time resolve, birth chart, divisional charts (12 vargas), bhava chalit, graha drishti,
 ashtakavarga, transits, birth-time sensitivity, Vimshottari dasha and sub-periods, manglik, sade sati,
-kaal sarpa, natal yogas (9 of 12), ashtakoot and manglik matching, day panchang, month panchang and
+natal yogas (9 of 12), ashtakoot and manglik matching, day panchang, month panchang and
 Ekadashi dates (50 listed places), Julian day and ayanamsa, and the birth-time window scan. A route that is
 switched off again is refused without a charge. The reference always has the current list.
+
+**Temporarily unavailable, coming back soon:** kaal sarpa (`/v1/astro/doshas/kaalsarpa`). Until it is back, a call
+answers `503 astro_not_available` without a charge, and it is left out of the OpenAPI file and the Postman
+collection here.
 
 ## Authentication
 

@@ -512,48 +512,6 @@
             },
             "description": "POST /v1/astro/doshas/sadesati. https://videosdk.titliapp.com/docs/astro"
           }
-        },
-        {
-          "name": "Kaal sarpa (doshas/kaalsarpa)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "X-Astro-Names",
-                "value": "{{names}}"
-              },
-              {
-                "key": "Idempotency-Key",
-                "value": "{{$guid}}"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"birth\": {\n    \"date\": \"2000-01-01\",\n    \"time\": \"12:00\",\n    \"time_known\": \"exact\",\n    \"place\": {\n      \"lat\": 19.0728,\n      \"lon\": 72.8826,\n      \"zone\": \"Asia/Kolkata\"\n    }\n  }\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{baseUrl}}/v1/astro/doshas/kaalsarpa",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "v1",
-                "astro",
-                "doshas",
-                "kaalsarpa"
-              ]
-            },
-            "description": "POST /v1/astro/doshas/kaalsarpa. https://videosdk.titliapp.com/docs/astro"
-          }
         }
       ]
     },
