@@ -3,39 +3,17 @@
  "info": {
   "title": "Titli Astro API",
   "version": "v1",
-  "description": "The Titli Astro API: request and response schemas of the offered routes. Every route is POST with a JSON body.",
+  "description": "The Titli Astro API: request and response schemas of the offered routes. Every route is POST with a JSON body. A listed route that is switched off answers 503 astro_not_available, unbilled. Which routes are switched on, prices, limits and the full error catalogue: https://videosdk.titliapp.com/docs/astro.",
   "contact": {
-   "name": "Titli Video SDK",
-   "url": "https://videosdk.titliapp.com/astro-api",
-   "email": "hello@titliapp.com"
+   "name": "Titli Video SDK support",
+   "url": "https://videosdk.titliapp.com/docs/astro"
   },
   "termsOfService": "https://videosdk.titliapp.com/legal/astro-api-terms",
-  "x-logo": {
-   "url": "https://videosdk.titliapp.com/logo-512.png"
-  },
-  "x-origin": [
-   {
-    "format": "openapi",
-    "version": "3.1",
-    "url": "https://videosdk.titliapp.com/docs/astro-openapi.json"
-   }
-  ]
- },
- "externalDocs": {
-  "description": "Titli Astro API reference",
-  "url": "https://videosdk.titliapp.com/docs/astro"
- },
- "servers": [
-  {
-   "url": "https://api-videosdk.titliapp.com",
-   "description": "Production"
+  "license": {
+   "name": "Proprietary: Titli Astro API terms",
+   "url": "https://videosdk.titliapp.com/legal/astro-api-terms"
   }
- ],
- "security": [
-  {
-   "projectKey": []
-  }
- ],
+ },
  "paths": {
   "/v1/astro/geo/search": {
    "post": {
@@ -112,6 +90,16 @@
           "description": "Opaque; from next_cursor of the previous page with the same query and filters."
          }
         }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "query": "Mumbai",
+          "country": "IN",
+          "limit": 5
+         }
+        }
        }
       }
      }
@@ -197,9 +185,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/geo/nearest": {
@@ -265,6 +302,16 @@
           "pattern": "^[A-Z]{2}$"
          }
         }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "lat": 19.0728,
+          "lon": 72.8826,
+          "country": "IN"
+         }
+        }
        }
       }
      }
@@ -350,9 +397,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/time/resolve": {
@@ -516,6 +612,23 @@
           }
          }
         }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
        }
       }
      }
@@ -549,9 +662,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/chart": {
@@ -754,6 +916,23 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
        }
       }
      }
@@ -794,9 +973,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/chart/vargas": {
@@ -998,6 +1226,26 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "vargas": [
+           "D9"
+          ]
+         }
+        }
        }
       }
      }
@@ -1043,9 +1291,337 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/chart/chalit": {
+   "post": {
+    "operationId": "chartChalit",
+    "summary": "Bhava chalit (Sripati)",
+    "tags": [
+     "kundli"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
       }
      }
-    }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "Base of every natal request. Open on purpose so operations can extend it with allOf; every use site closes it with unevaluatedProperties false, so a misspelt option is a 400, never ignored.",
+        "type": "object",
+        "required": [
+         "birth"
+        ],
+        "properties": {
+         "birth": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         },
+         "display_zone": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+         }
+        },
+        "additionalProperties": false
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/ChalitData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/chart/aspects": {
@@ -1223,6 +1799,23 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
        }
       }
      }
@@ -1305,9 +1898,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/chart/ashtakavarga": {
@@ -1489,6 +2131,23 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
        }
       }
      }
@@ -1522,9 +2181,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/chart/transits": {
@@ -1707,6 +2415,24 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "at": "2027-01-01T00:00:00Z"
+         }
+        }
        }
       }
      }
@@ -1766,9 +2492,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/chart/sensitivity": {
@@ -1946,6 +2721,23 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
        }
       }
      }
@@ -1979,9 +2771,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/dasha/vimshottari": {
@@ -2163,6 +3004,24 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "as_of": "2027-01-01"
+         }
+        }
        }
       }
      }
@@ -2196,9 +3055,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/dasha/vimshottari/children": {
@@ -2397,6 +3305,26 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "path": [
+           "Su"
+          ]
+         }
+        }
        }
       }
      }
@@ -2451,9 +3379,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/doshas/manglik": {
@@ -2631,6 +3608,23 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
        }
       }
      }
@@ -2664,9 +3658,616 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/doshas/sadesati": {
+   "post": {
+    "operationId": "doshasSadesati",
+    "summary": "Sade sati and dhaiya",
+    "tags": [
+     "doshas"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
       }
      }
-    }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "Base of every natal request. Open on purpose so operations can extend it with allOf; every use site closes it with unevaluatedProperties false, so a misspelt option is a 400, never ignored.",
+        "type": "object",
+        "required": [
+         "birth"
+        ],
+        "properties": {
+         "birth": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         },
+         "display_zone": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+         }
+        },
+        "additionalProperties": false
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/SadeSatiData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/doshas/kaalsarpa": {
+   "post": {
+    "operationId": "doshasKaalsarpa",
+    "summary": "Kaal sarpa",
+    "tags": [
+     "doshas"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "description": "Base of every natal request. Open on purpose so operations can extend it with allOf; every use site closes it with unevaluatedProperties false, so a misspelt option is a 400, never ignored.",
+        "type": "object",
+        "required": [
+         "birth"
+        ],
+        "properties": {
+         "birth": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         },
+         "display_zone": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+         }
+        },
+        "additionalProperties": false
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/KaalSarpaData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/yogas": {
@@ -2844,6 +4445,23 @@
          }
         },
         "additionalProperties": false
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          }
+         }
+        }
        }
       }
      }
@@ -2889,9 +4507,981 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/match/ashtakoot": {
+   "post": {
+    "operationId": "matchAshtakoot",
+    "summary": "Ashtakoot match",
+    "tags": [
+     "matching"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
       }
      }
-    }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "a",
+         "b",
+         "roles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "a": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "b": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "roles": {
+          "type": "string",
+          "enum": [
+           "a_bride_b_groom",
+           "a_groom_b_bride",
+           "none"
+          ]
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "a": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "b": {
+           "date": "1998-06-15",
+           "time": "06:30",
+           "time_known": "exact",
+           "place": {
+            "lat": 28.6519,
+            "lon": 77.2315,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "roles": "none"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "$ref": "#/components/schemas/AshtakootData"
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
+   }
+  },
+  "/v1/astro/match/manglik": {
+   "post": {
+    "operationId": "matchManglik",
+    "summary": "Manglik match",
+    "tags": [
+     "matching"
+    ],
+    "description": "POST with a JSON body; no query string. Every input is in the body.",
+    "parameters": [
+     {
+      "name": "X-Astro-Names",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "enum": [
+        "en",
+        "hi",
+        "both",
+        "none"
+       ],
+       "default": "both"
+      }
+     },
+     {
+      "name": "Idempotency-Key",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[A-Za-z0-9_-]{8,64}$"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "a",
+         "b",
+         "roles"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "a": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "b": {
+          "type": "object",
+          "required": [
+           "date",
+           "time_known",
+           "place"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Local civil date, 1800-01-01 to 2100-12-31."
+           },
+           "time": {
+            "type": [
+             "string",
+             "null"
+            ],
+            "pattern": "^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$",
+            "description": "Null iff time_known = unknown."
+           },
+           "time_known": {
+            "type": "string",
+            "enum": [
+             "exact",
+             "approx",
+             "unknown"
+            ]
+           },
+           "uncertainty": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+             "kind": {
+              "type": "string",
+              "enum": [
+               "pm5",
+               "pm15",
+               "window"
+              ]
+             },
+             "window_start": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "window_end": {
+              "type": "string",
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "certificate",
+               "hospital",
+               "family",
+               "estimate"
+              ]
+             }
+            }
+           },
+           "place": {
+            "type": "object",
+            "description": "The engine quantises lat and lon to 4 dp, half-even on the decimal text as received, and echoes the used values in meta.input_resolved.place.",
+            "required": [
+             "lat",
+             "lon",
+             "zone"
+            ],
+            "additionalProperties": false,
+            "properties": {
+             "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+             },
+             "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+             },
+             "zone": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[A-Za-z_]+(/[A-Za-z0-9_+\\-]+){0,2}$"
+             },
+             "geonames_id": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "distance_km": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "minimum": 0
+             },
+             "approximate": {
+              "type": "boolean",
+              "default": false
+             },
+             "country_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+             },
+             "admin1_code": {
+              "type": "string",
+              "maxLength": 20
+             },
+             "city_key": {
+              "type": "string",
+              "maxLength": 40
+             }
+            }
+           },
+           "time_standard_choice": {
+            "type": "string",
+            "maxLength": 32
+           },
+           "fold": {
+            "type": "integer",
+            "enum": [
+             0,
+             1
+            ]
+           }
+          }
+         },
+         "roles": {
+          "type": "string",
+          "enum": [
+           "a_bride_b_groom",
+           "a_groom_b_bride",
+           "none"
+          ]
+         },
+         "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "preset": {
+            "type": "string",
+            "description": "A preset id as a caller sends it.",
+            "enum": [
+             "IN_DRIK_COMPAT",
+             "IN_MAINSTREAM"
+            ]
+           }
+          }
+         },
+         "time_standard_policy": {
+          "type": "string",
+          "enum": [
+           "ask",
+           "recommended"
+          ],
+          "default": "ask"
+         }
+        }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "a": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "b": {
+           "date": "1998-06-15",
+           "time": "06:30",
+           "time_known": "exact",
+           "place": {
+            "lat": 28.6519,
+            "lon": 77.2315,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "roles": "none"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The engine's meta and data as the engine wrote them, then names and api.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "meta",
+          "data",
+          "api"
+         ],
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "data": {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "a",
+            "b",
+            "both_manglik"
+           ],
+           "properties": {
+            "a": {
+             "$ref": "#/components/schemas/ManglikData"
+            },
+            "b": {
+             "$ref": "#/components/schemas/ManglikData"
+            },
+            "both_manglik": {
+             "type": "boolean"
+            }
+           }
+          },
+          "names": {
+           "$ref": "#/components/schemas/GatewayNames"
+          },
+          "api": {
+           "$ref": "#/components/schemas/GatewayApi"
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
+     }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/panchang/day": {
@@ -2996,6 +5586,23 @@
           "maxItems": 2
          }
         }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "date": "2027-01-01",
+          "place": {
+           "lat": 19.0728,
+           "lon": 72.8826,
+           "zone": "Asia/Kolkata"
+          },
+          "elements": [
+           "limbs",
+           "sun_moon_rise_set"
+          ]
+         }
+        }
        }
       }
      }
@@ -3039,9 +5646,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/panchang/month": {
@@ -3138,6 +5794,20 @@
           "default": "by_region"
          }
         }
+       },
+       "examples": {
+        "sandbox": {
+         "summary": "Synthetic birth (no real person); a sandbox key is answered for this body, free.",
+         "value": {
+          "year": 2027,
+          "month": 1,
+          "place": {
+           "lat": 19.0728,
+           "lon": 72.8826,
+           "zone": "Asia/Kolkata"
+          }
+         }
+        }
        }
       }
      }
@@ -3195,9 +5865,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/panchang/vrats": {
@@ -3306,6 +6025,20 @@
           }
          }
         }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "from": "2027-01-01",
+          "to": "2027-01-31",
+          "place": {
+           "lat": 19.0728,
+           "lon": 72.8826,
+           "zone": "Asia/Kolkata"
+          }
+         }
+        }
        }
       }
      }
@@ -3361,9 +6094,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/panchang/epochs": {
@@ -3430,6 +6212,14 @@
           }
          }
         }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "at": "2027-01-01T00:00:00Z"
+         }
+        }
        }
       }
      }
@@ -3463,9 +6253,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   },
   "/v1/astro/birth-time/window-scan": {
@@ -3674,6 +6513,28 @@
           }
          }
         }
+       },
+       "examples": {
+        "example": {
+         "summary": "Synthetic input (no real person).",
+         "value": {
+          "birth": {
+           "date": "2000-01-01",
+           "time": "12:00",
+           "time_known": "exact",
+           "place": {
+            "lat": 19.0728,
+            "lon": 72.8826,
+            "zone": "Asia/Kolkata"
+           }
+          },
+          "window": {
+           "from_offset_s": -600,
+           "to_offset_s": 600,
+           "step_s": 60
+          }
+         }
+        }
        }
       }
      }
@@ -3707,9 +6568,58 @@
          }
         }
        }
+      },
+      "headers": {
+       "X-Request-Id": {
+        "description": "Our id of this request. Keep it for support and disputes.",
+        "schema": {
+         "type": "string"
+        }
+       }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/Error400"
+     },
+     "401": {
+      "$ref": "#/components/responses/Error401"
+     },
+     "402": {
+      "$ref": "#/components/responses/Error402"
+     },
+     "403": {
+      "$ref": "#/components/responses/Error403"
+     },
+     "405": {
+      "$ref": "#/components/responses/Error405"
+     },
+     "409": {
+      "$ref": "#/components/responses/Error409"
+     },
+     "413": {
+      "$ref": "#/components/responses/Error413"
+     },
+     "422": {
+      "$ref": "#/components/responses/Error422"
+     },
+     "429": {
+      "$ref": "#/components/responses/Error429"
+     },
+     "502": {
+      "$ref": "#/components/responses/Error502"
+     },
+     "503": {
+      "$ref": "#/components/responses/Error503"
+     },
+     "504": {
+      "$ref": "#/components/responses/Error504"
      }
-    }
+    },
+    "security": [
+     {
+      "projectKey": []
+     }
+    ]
    }
   }
  },
@@ -3864,6 +6774,184 @@
      "prastara": {
       "type": "object",
       "additionalProperties": true
+     }
+    }
+   },
+   "AshtakootData": {
+    "type": "object",
+    "description": "Matching stays OFF (D3).",
+    "required": [
+     "roles",
+     "kootas"
+    ],
+    "additionalProperties": false,
+    "oneOf": [
+     {
+      "required": [
+       "raw_total",
+       "max_total"
+      ],
+      "not": {
+       "required": [
+        "total_unavailable"
+       ]
+      }
+     },
+     {
+      "required": [
+       "total_unavailable"
+      ],
+      "allOf": [
+       {
+        "not": {
+         "required": [
+          "raw_total"
+         ]
+        }
+       },
+       {
+        "not": {
+         "required": [
+          "max_total"
+         ]
+        }
+       }
+      ]
+     }
+    ],
+    "properties": {
+     "roles": {
+      "type": "string",
+      "enum": [
+       "a_bride_b_groom",
+       "a_groom_b_bride",
+       "none"
+      ]
+     },
+     "raw_total": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 36
+     },
+     "max_total": {
+      "type": "integer",
+      "const": 36
+     },
+     "total_unavailable": {
+      "type": "object",
+      "required": [
+       "available",
+       "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "available": {
+        "type": "boolean",
+        "const": false
+       },
+       "reason": {
+        "type": "string",
+        "const": "koota_withheld"
+       }
+      }
+     },
+     "kootas": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "required": [
+          "id",
+          "score",
+          "max",
+          "bride_value",
+          "groom_value"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "$ref": "#/components/schemas/KootaId"
+          },
+          "score": {
+           "type": "number"
+          },
+          "max": {
+           "type": "integer"
+          },
+          "bride_value": {
+           "type": "string"
+          },
+          "groom_value": {
+           "type": "string"
+          },
+          "dosha": {
+           "type": "boolean"
+          },
+          "cancelled_by": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "explanation_key": {
+           "$ref": "#/components/schemas/LabelKey"
+          }
+         }
+        },
+        {
+         "type": "object",
+         "required": [
+          "id",
+          "available",
+          "reason",
+          "label_key"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "id": {
+           "$ref": "#/components/schemas/KootaId"
+          },
+          "available": {
+           "type": "boolean",
+           "const": false
+          },
+          "reason": {
+           "type": "string",
+           "enum": [
+            "TABLE_CELL_OPEN",
+            "TABLE_UNAVAILABLE"
+           ]
+          },
+          "table_ref": {
+           "type": "string",
+           "maxLength": 64
+          },
+          "label_key": {
+           "type": "string",
+           "const": "match.koota.unavailable"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "directions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "roles": {
+         "type": "string"
+        },
+        "raw_total": {
+         "type": "number"
+        }
+       }
+      }
      }
     }
    },
@@ -4187,6 +7275,67 @@
         "md",
         "ad"
        ]
+      }
+     }
+    }
+   },
+   "ChalitData": {
+    "type": "object",
+    "required": [
+     "system",
+     "cusps",
+     "placements"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "system": {
+      "type": "string",
+      "enum": [
+       "sripati"
+      ]
+     },
+     "cusps": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+       "type": "object",
+       "required": [
+        "house",
+        "madhya",
+        "sandhi_start"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "house": {
+         "$ref": "#/components/schemas/House"
+        },
+        "madhya": {
+         "$ref": "#/components/schemas/Degree"
+        },
+        "sandhi_start": {
+         "$ref": "#/components/schemas/Degree"
+        }
+       }
+      }
+     },
+     "placements": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "bhava"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "$ref": "#/components/schemas/PlanetId"
+        },
+        "bhava": {
+         "$ref": "#/components/schemas/House"
+        }
+       }
       }
      }
     }
@@ -5162,6 +8311,84 @@
      }
     }
    },
+   "KaalSarpaData": {
+    "type": "object",
+    "required": [
+     "flags",
+     "label_key"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "label_key": {
+      "$ref": "#/components/schemas/LabelKey"
+     },
+     "default_flag": {
+      "type": "string",
+      "enum": [
+       "ks_sign_any_side",
+       "ks_degree_ketu_to_rahu",
+       "ks_degree_rahu_to_ketu",
+       "ks_degree_any_side"
+      ]
+     },
+     "flags": {
+      "type": "object",
+      "required": [
+       "ks_sign_any_side",
+       "ks_degree_ketu_to_rahu",
+       "ks_degree_rahu_to_ketu"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "ks_sign_any_side": {
+        "type": "boolean"
+       },
+       "ks_degree_ketu_to_rahu": {
+        "type": "boolean"
+       },
+       "ks_degree_rahu_to_ketu": {
+        "type": "boolean"
+       }
+      }
+     },
+     "name": {
+      "type": "null",
+      "description": "Type names are off_until_source: always null."
+     },
+     "partial": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "is_partial": {
+        "type": "boolean"
+       },
+       "reason_codes": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "enum": [
+          "one_planet_out_by_sign",
+          "planet_in_node_sign_outside_by_degree"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "KootaId": {
+    "type": "string",
+    "enum": [
+     "varna",
+     "vashya",
+     "tara",
+     "yoni",
+     "graha_maitri",
+     "gana",
+     "bhakoot",
+     "nadi"
+    ]
+   },
    "LabelKey": {
     "type": "string",
     "pattern": "^[a-z0-9_]+(\\.[a-z0-9_]+){1,5}$",
@@ -6116,7 +9343,8 @@
       "boolean",
       "array",
       "null"
-     ]
+     ],
+     "items": {}
     },
     "properties": {
      "ayanamsa.model": {
@@ -6302,6 +9530,87 @@
        "true"
       ],
       "description": "Computed when asked; consumer exposure is the switch transit.saturn_from_moon."
+     }
+    }
+   },
+   "SadeSatiData": {
+    "type": "object",
+    "required": [
+     "natal_moon_sign",
+     "rows",
+     "horizon_end"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "natal_moon_sign": {
+      "$ref": "#/components/schemas/Sign"
+     },
+     "horizon_end": {
+      "type": "string",
+      "format": "date"
+     },
+     "rows": {
+      "type": "array",
+      "description": "Every row names the preset of each bound: an ingress outside the eps-table coverage is computed on IN_MAINSTREAM, so a row that straddles the edge has start_preset_id and end_preset_id that differ, and carries warning COMPAT_OUT_OF_RANGE. A 120-year horizon always leaves the coverage. Never one unlabelled row from two bases.",
+      "items": {
+       "type": "object",
+       "required": [
+        "kind",
+        "start_date",
+        "end_date",
+        "start_preset_id",
+        "end_preset_id"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "kind": {
+         "type": "string",
+         "enum": [
+          "sadesati.rising",
+          "sadesati.peak",
+          "sadesati.setting",
+          "dhaiya.ardha_ashtama_4th",
+          "dhaiya.ashtama_8th"
+         ]
+        },
+        "start_date": {
+         "type": "string",
+         "format": "date"
+        },
+        "end_date": {
+         "type": "string",
+         "format": "date"
+        },
+        "start_instant_utc": {
+         "type": "string",
+         "format": "date-time"
+        },
+        "before_birth": {
+         "type": "boolean"
+        },
+        "retro_reentry": {
+         "type": "boolean"
+        },
+        "near_boundary": {
+         "type": "boolean",
+         "const": true,
+         "description": "As DashaPeriod.near_boundary."
+        },
+        "start_preset_id": {
+         "$ref": "#/components/schemas/PresetId"
+        },
+        "end_preset_id": {
+         "$ref": "#/components/schemas/PresetId"
+        },
+        "warnings": {
+         "type": "array",
+         "maxItems": 4,
+         "items": {
+          "$ref": "#/components/schemas/Warning"
+         }
+        }
+       }
+      }
      }
     }
    },
@@ -6813,12 +10122,9 @@
      "D16",
      "D20",
      "D24",
-     "D27",
-     "D30",
-     "D40",
-     "D45",
-     "D60"
-    ]
+     "D27"
+    ],
+    "description": "The 12 divisional charts this API serves. D30, D40, D45 and D60 are not served."
    },
    "VimshottariData": {
     "type": "object",
@@ -7092,14 +10398,378 @@
       "description": "True if the instant falls after midnight of the panchang day."
      }
     }
+   },
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "description": "The error envelope of every refusal. Only a 200 is charged.",
+    "properties": {
+     "error": {
+      "type": "object",
+      "required": [
+       "code",
+       "message"
+      ],
+      "properties": {
+       "code": {
+        "type": "string",
+        "description": "Lower-case code, for example unauthorized, rate_limited or astro_not_available."
+       },
+       "message": {
+        "type": "string",
+        "description": "English sentence for the developer."
+       },
+       "error_code": {
+        "type": "string",
+        "description": "Stable upper-case code, for example AUTH_INVALID, RATE_LIMITED or ASTRO_NOT_AVAILABLE. The error catalogue in the docs lists every one."
+       },
+       "user_code": {
+        "type": "string",
+        "description": "Short code to show an end user, for example AU-401."
+       },
+       "user_message": {
+        "type": "string",
+        "description": "End-user sentence in English."
+       },
+       "user_message_hi": {
+        "type": "string",
+        "description": "End-user sentence in Hindi."
+       },
+       "docs_url": {
+        "type": "string",
+        "format": "uri",
+        "description": "Link to this code in the error catalogue."
+       },
+       "request_id": {
+        "type": "string",
+        "description": "Our id of this request."
+       },
+       "reason": {
+        "type": "string",
+        "description": "Why, for 403, 429 and 503 answers, for example disabled, unbilled_share or queue."
+       },
+       "field": {
+        "type": "string",
+        "description": "JSON pointer into the request body that was refused."
+       },
+       "message_key": {
+        "type": "string",
+        "description": "Glossary key of the public message, where one exists."
+       },
+       "candidates": {
+        "type": "array",
+        "items": {},
+        "description": "On a 409 time choice: the clock readings to choose from."
+       },
+       "recommended": {
+        "description": "On a 409 time choice: the candidate we recommend."
+       },
+       "recommended_reason_key": {
+        "type": "string",
+        "description": "On a 409 time choice: glossary key of the reason."
+       },
+       "question_key": {
+        "type": "string",
+        "description": "On a 409 time choice: glossary key of the question to ask the user."
+       }
+      }
+     }
+    }
    }
   },
   "securitySchemes": {
    "projectKey": {
     "type": "http",
     "scheme": "basic",
-    "description": "Project API key as HTTP Basic auth (key_id:key_secret), server to server only. The key must list Astro in its products."
+    "description": "Your project key from the console: key_id as the user name, key_secret as the password. Server to server only."
+   }
+  },
+  "responses": {
+   "Error400": {
+    "description": "Refused input: the body, a header value or a setting was not accepted (error.field points into the body where known). Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error401": {
+    "description": "No project key, or a wrong one. Send the key as HTTP Basic auth, key_id:key_secret. The App Key can never call this API.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error402": {
+    "description": "The balance is below the price of this route, or the project reached its daily spending cap. Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error403": {
+    "description": "Astro is off for the account, the terms are not accepted in the console, the key leaves out Astro, or a view or preset is not offered. Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error405": {
+    "description": "Every route takes POST with a JSON body.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error409": {
+    "description": "The local birth time needs a choice (candidates and recommended are in the error), or the idempotency key was used with another body. Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error413": {
+    "description": "The body is over 64 KiB, or the request is too large for one call. Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error422": {
+    "description": "The input cannot be computed (out of range, a local time that does not exist, polar latitude, a time the field needs). Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error429": {
+    "description": "Over a rate or fair-use limit (error.reason says which). Wait for the seconds in the Retry-After header. Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     "Retry-After": {
+      "description": "Seconds to wait before a retry.",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error502": {
+    "description": "A failure on our side. Nothing is charged. Retry; if it repeats, write to support with the request id.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error503": {
+    "description": "Not available: this route or value is switched off or not on sale for the account (error.code astro_not_available), or the service is busy (astro_busy, with the Retry-After header). Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     },
+     "Retry-After": {
+      "description": "Seconds to wait before a retry.",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
+   },
+   "Error504": {
+    "description": "The answer was not ready inside the time limit of the route. Nothing is charged.",
+    "headers": {
+     "X-Request-Id": {
+      "description": "Our id of this request. Keep it for support and disputes.",
+      "schema": {
+       "type": "string"
+      }
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      }
+     }
+    }
    }
   }
- }
+ },
+ "servers": [
+  {
+   "url": "https://api-videosdk.titliapp.com",
+   "description": "Production"
+  }
+ ],
+ "security": [
+  {
+   "projectKey": []
+  }
+ ],
+ "externalDocs": {
+  "description": "Titli Astro API reference",
+  "url": "https://videosdk.titliapp.com/docs/astro"
+ },
+ "tags": [
+  {
+   "name": "consult",
+   "description": "Birth-time window scan."
+  },
+  {
+   "name": "dasha",
+   "description": "Vimshottari dasha periods and their sub-periods."
+  },
+  {
+   "name": "doshas",
+   "description": "Manglik, sade sati and kaal sarpa."
+  },
+  {
+   "name": "geo",
+   "description": "Place search and the nearest listed place."
+  },
+  {
+   "name": "kundli",
+   "description": "Birth chart (kundli) routes: chart, divisional charts, chalit, aspects, ashtakavarga, transits and birth-time sensitivity."
+  },
+  {
+   "name": "matching",
+   "description": "Matching of two births: ashtakoot and manglik."
+  },
+  {
+   "name": "panchang",
+   "description": "Day and month panchang, Ekadashi dates, Julian day and ayanamsa."
+  },
+  {
+   "name": "time",
+   "description": "Birth time resolve."
+  },
+  {
+   "name": "yogas",
+   "description": "Natal yogas."
+  }
+ ]
 }
